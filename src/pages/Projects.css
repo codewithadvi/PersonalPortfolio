@@ -1,0 +1,157 @@
+.page-shell {
+  padding-top: 8rem;
+}
+
+.page-header {
+  margin-bottom: 3rem;
+}
+
+.page-title {
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  margin: 0.6rem 0 1rem;
+}
+
+.project-case {
+  padding: 3.5rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.case-head {
+  display: flex;
+  gap: 1.6rem;
+  align-items: flex-start;
+  margin-bottom: 2.4rem;
+}
+
+.case-index {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--accent);
+  padding-top: 0.4rem;
+}
+
+.case-head h2 {
+  font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+}
+
+.case-date {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-faint);
+  margin-top: 0.4rem;
+}
+
+.case-tagline {
+  color: var(--text-dim);
+  font-size: 0.98rem;
+  margin-top: 0.8rem;
+  max-width: 640px;
+  line-height: 1.6;
+}
+
+.case-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2.4rem;
+}
+
+.case-block h3 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--teal);
+  margin-bottom: 0.7rem;
+}
+
+.case-block p {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+
+.pipeline-title {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--teal);
+  margin-bottom: 1rem;
+}
+
+.pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2.4rem;
+}
+
+.pipeline-step {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.pipeline-num {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.pipeline-arrow {
+  color: var(--text-faint);
+  margin-left: 0.3rem;
+}
+
+.case-outcome {
+  background: linear-gradient(135deg, var(--accent-soft), transparent);
+  border: 1px solid var(--accent-dim);
+  border-radius: 10px;
+  padding: 1.4rem 1.6rem;
+  margin-bottom: 1.6rem;
+}
+
+.case-outcome h3 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+
+.case-outcome p {
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.case-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.case-tags span {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  border: 1px solid var(--line-strong);
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 720px) {
+  .case-grid {
+    grid-template-columns: 1fr;
+  }
+  .case-head {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+}
