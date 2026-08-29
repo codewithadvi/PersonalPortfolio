@@ -13,20 +13,20 @@ import { detectPerformanceTier } from './palette.js';
 export class Experience {
   constructor(canvas, { labelContainer } = {}) {
     this.canvas = canvas;
+    // Size against the canvas's own container (falls back to window), so the
+    // scene can be mounted full-viewport OR inside a bounded section.
+    this.sizeEl = canvas.parentElement || null;
     this.tier = detectPerformanceTier();
     this.clock = new THREE.Clock();
     this.updateCallbacks = new Set();
     this.disposed = false;
 
+    const [w0, h0] = this.getSize();
+
     this.scene = new THREE.Scene();
     this.scene.background = null;
 
-    this.camera = new THREE.PerspectiveCamera(
-      55,
-      window.innerWidth / window.innerHeight,
-      0.1,
-      200,
-    );
+    this.camera = new THREE.PerspectiveCamera(55, w0 / h0, 0.1, 200);
     this.camera.position.set(0, 2, 14);
 
     this.renderer = new THREE.WebGLRenderer({
@@ -36,7 +36,7 @@ export class Experience {
       powerPreference: 'high-performance',
     });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, this.tier.lowEnd ? 1.5 : 2));
-    this.renderer.setSize(window.innerWidth, window.innerHeight);
+    this.renderer.setSize(w0, h0);
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -61,7 +61,7 @@ export class Experience {
 
     // CSS2D label renderer (for floating labels/panels)
     this.labelRenderer = new CSS2DRenderer();
-    this.labelRenderer.setSize(window.innerWidth, window.innerHeight);
+    this.labelRenderer.setSize(w0, h0);
     this.labelRenderer.domElement.style.position = 'absolute';
     this.labelRenderer.domElement.style.top = '0';
     this.labelRenderer.domElement.style.left = '0';
@@ -71,23 +71,30 @@ export class Experience {
     // Post-processing
     this.composer = new EffectComposer(this.renderer);
     this.composer.addPass(new RenderPass(this.scene, this.camera));
-    this.bloomPass = new UnrealBloomPass(
-      new THREE.Vector2(window.innerWidth, window.innerHeight),
-      1.5,
-      0.4,
-      0.85,
-    );
+    this.bloomPass = new UnrealBloomPass(new THREE.Vector2(w0, h0), 1.5, 0.4, 0.85);
     this.bloomPass.enabled = this.tier.bloom;
     this.composer.addPass(this.bloomPass);
 
     window.addEventListener('resize', this.onResize);
+    if (this.sizeEl && 'ResizeObserver' in window) {
+      this.resizeObserver = new ResizeObserver(this.onResize);
+      this.resizeObserver.observe(this.sizeEl);
+    }
     this.animate = this.animate.bind(this);
     this.rafId = requestAnimationFrame(this.animate);
   }
 
+  getSize() {
+    if (this.sizeEl) {
+      const w = this.sizeEl.clientWidth || window.innerWidth;
+      const h = this.sizeEl.clientHeight || window.innerHeight;
+      return [w, h];
+    }
+    return [window.innerWidth, window.innerHeight];
+  }
+
   onResize = () => {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
+    const [w, h] = this.getSize();
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
@@ -115,6 +122,7 @@ export class Experience {
     this.disposed = true;
     cancelAnimationFrame(this.rafId);
     window.removeEventListener('resize', this.onResize);
+    if (this.resizeObserver) this.resizeObserver.disconnect();
     this.controls.dispose();
     this.renderer.dispose();
     if (this.labelRenderer.domElement.parentNode) {
