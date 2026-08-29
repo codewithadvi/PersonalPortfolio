@@ -5,6 +5,17 @@ import { PALETTE } from './palette.js';
 
 const NODE_COLORS = [PALETTE.cyan, PALETTE.pink, PALETTE.purple, PALETTE.amber, PALETTE.cyan];
 
+// Wide fan layout: center node closest to camera, side nodes swept outward
+// and back in depth so all 5 read as clearly separate at the default framing.
+// Single source of truth — SceneHome/CameraController reuse this for fly-to targets.
+export const NODE_POSITIONS = [
+  new THREE.Vector3(0, 0.3, 0.5),
+  new THREE.Vector3(-8, 1.2, -1.5),
+  new THREE.Vector3(-4.5, -2.2, -3.5),
+  new THREE.Vector3(4.5, -2.2, -3.5),
+  new THREE.Vector3(8, 1.2, -1.5),
+];
+
 /**
  * The 5 navigation nodes (Home, Projects, Research, Writings, About) laid out
  * radially: wireframe icosahedron shell + glowing inner core + CSS2D label.
@@ -16,14 +27,8 @@ export class CircuitNodes {
     this.tier = tier || { reducedMotion: false };
     this.nodes = [];
 
-    const radius = 6.5;
     sections.forEach((section, i) => {
-      const angle = (i / sections.length) * Math.PI * 2;
-      const position = new THREE.Vector3(
-        Math.cos(angle) * radius,
-        Math.sin(i * 1.3) * 1.2,
-        Math.sin(angle) * radius,
-      );
+      const position = NODE_POSITIONS[i % NODE_POSITIONS.length];
       this.createNode(section, position, NODE_COLORS[i % NODE_COLORS.length]);
     });
   }
@@ -57,16 +62,23 @@ export class CircuitNodes {
     const labelDiv = document.createElement('div');
     labelDiv.className = 'circuit-node-label';
     labelDiv.textContent = section.label;
-    labelDiv.style.color = `#${color.toString(16).padStart(6, '0')}`;
+    const hexColor = `#${color.toString(16).padStart(6, '0')}`;
+    labelDiv.style.color = hexColor;
     labelDiv.style.fontFamily = 'var(--font-mono)';
-    labelDiv.style.fontSize = '12px';
-    labelDiv.style.letterSpacing = '0.12em';
+    labelDiv.style.fontSize = '13px';
+    labelDiv.style.fontWeight = '600';
+    labelDiv.style.letterSpacing = '0.14em';
     labelDiv.style.textTransform = 'uppercase';
-    labelDiv.style.textShadow = `0 0 8px #${color.toString(16).padStart(6, '0')}`;
+    labelDiv.style.textShadow = `0 0 10px ${hexColor}, 0 0 20px ${hexColor}`;
+    labelDiv.style.padding = '3px 8px';
+    labelDiv.style.background = 'rgba(6, 8, 16, 0.55)';
+    labelDiv.style.border = `1px solid ${hexColor}55`;
+    labelDiv.style.borderRadius = '3px';
+    labelDiv.style.whiteSpace = 'nowrap';
     labelDiv.style.pointerEvents = 'none';
     labelDiv.style.userSelect = 'none';
     const label = new CSS2DObject(labelDiv);
-    label.position.set(0, 1.3, 0);
+    label.position.set(0, 1.7, 0);
     group.add(label);
 
     this.scene.add(group);

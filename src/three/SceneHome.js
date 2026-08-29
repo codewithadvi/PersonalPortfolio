@@ -3,7 +3,7 @@ import { Experience } from './Experience.js';
 import { CameraController } from './CameraController.js';
 import { InteractionManager } from './InteractionManager.js';
 import { NeuralNetwork } from './NeuralNetwork.js';
-import { CircuitNodes } from './CircuitNodes.js';
+import { CircuitNodes, NODE_POSITIONS } from './CircuitNodes.js';
 import { OracleFigure } from './OracleFigure.js';
 
 const HOME_FRAMING = { position: new THREE.Vector3(0, 2, 14), target: new THREE.Vector3(0, 0, 0) };
@@ -43,11 +43,11 @@ export class SceneHome {
     });
   }
 
-  focusNode(index, total) {
-    const radius = 6.5;
-    const angle = (index / total) * Math.PI * 2;
-    const nodePos = new THREE.Vector3(Math.cos(angle) * radius, Math.sin(index * 1.3) * 1.2, Math.sin(angle) * radius);
-    const camPos = nodePos.clone().multiplyScalar(1.6).add(new THREE.Vector3(0, 1.5, 0));
+  focusNode(index) {
+    const nodePos = NODE_POSITIONS[index % NODE_POSITIONS.length];
+    // Fixed camera offset from the node itself, so fly-to framing stays
+    // consistent regardless of where the node sits in the wider layout.
+    const camPos = nodePos.clone().add(new THREE.Vector3(0, 1.4, 5));
     this.cameraController.transitionTo(camPos, nodePos, 1.4, { screenShake: !this.experience.tier.lowEnd && !this.experience.tier.reducedMotion });
   }
 
