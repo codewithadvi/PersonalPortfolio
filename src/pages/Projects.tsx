@@ -1,85 +1,48 @@
-import { motion } from 'framer-motion';
-import Footer from '../components/Footer';
-import Reveal from '../components/Reveal';
+import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { SceneProjects } from '../three/SceneProjects.js';
 import { projects } from '../data/resume';
-import './Projects.css';
+import HoloPanel from '../components/HoloPanel';
 
 export default function Projects() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const labelRef = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
+  const [openId, setOpenId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!canvasRef.current) return;
+    const scene = new SceneProjects(canvasRef.current, {
+      labelContainer: labelRef.current || undefined,
+      projects,
+      onProjectOpen: (id: string) => setOpenId(id),
+    });
+    return () => scene.dispose();
+  }, []);
+
+  const active = projects.find((p) => p.id === openId);
+
   return (
-    <main className="page-shell">
-      <div className="container page-header">
-        <div className="eyebrow">case studies</div>
-        <h1 className="page-title">Things I built, and how.</h1>
-        <p className="section-sub">
-          Three projects, broken down past the resume bullet: the problem, the approach, the
-          pipeline, and what came out the other end.
-        </p>
-      </div>
+    <div style={{ position: 'fixed', inset: 0 }}>
+      <canvas ref={canvasRef} style={{ position: 'fixed', inset: 0 }} />
+      <div ref={labelRef} style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 5 }} />
+      <div className="node-back-hit cursor-hover" onClick={() => navigate('/')}>← home</div>
 
-      {projects.map((p, i) => (
-        <section className="project-case" id={p.id} key={p.id}>
-          <div className="container">
-            <Reveal>
-              <div className="case-head">
-                <div className="case-index">{String(i + 1).padStart(2, '0')}</div>
-                <div>
-                  <h2>{p.name}</h2>
-                  <div className="case-date">{p.date}</div>
-                  <p className="case-tagline">{p.tagline}</p>
-                </div>
-              </div>
-            </Reveal>
-
-            <div className="case-grid">
-              <Reveal delay={0.05} className="case-block">
-                <h3>Problem</h3>
-                <p>{p.problem}</p>
-              </Reveal>
-              <Reveal delay={0.1} className="case-block">
-                <h3>Approach</h3>
-                <p>{p.approach}</p>
-              </Reveal>
-            </div>
-
-            <Reveal delay={0.15}>
-              <h3 className="pipeline-title">Pipeline</h3>
-              <div className="pipeline">
-                {p.pipeline.map((step, si) => (
-                  <motion.div
-                    key={step}
-                    className="pipeline-step"
-                    initial={{ opacity: 0, x: -12 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: si * 0.05, duration: 0.5 }}
-                  >
-                    <span className="pipeline-num">{si + 1}</span>
-                    <span>{step}</span>
-                    {si < p.pipeline.length - 1 && <span className="pipeline-arrow">→</span>}
-                  </motion.div>
-                ))}
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.2}>
-              <div className="case-outcome">
-                <h3>Outcome</h3>
-                <p>{p.outcome}</p>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.25}>
-              <div className="case-tags">
-                {p.tech.map((t) => (
-                  <span key={t}>{t}</span>
-                ))}
-              </div>
-            </Reveal>
-          </div>
-        </section>
-      ))}
-
-      <Footer />
-    </main>
+      {active && (
+        <HoloPanel title={active.name} onClose={() => setOpenId(null)}>
+          <p><em>{active.tagline}</em></p>
+          <h3>Problem</h3>
+          <p>{active.problem}</p>
+          <h3>Approach</h3>
+          <p>{active.approach}</p>
+          <h3>Pipeline</h3>
+          <ul>{active.pipeline.map((step) => <li key={step}>{step}</li>)}</ul>
+          <h3>Outcome</h3>
+          <p>{active.outcome}</p>
+          <h3>Tech</h3>
+          <p>{active.tech.map((t) => <span className="tag" key={t}>{t}</span>)}</p>
+        </HoloPanel>
+      )}
+    </div>
   );
 }
