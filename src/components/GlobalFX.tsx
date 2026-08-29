@@ -33,7 +33,6 @@ export default function GlobalFX() {
     <>
       <div className="grain-overlay" />
       <div className="vignette-overlay" />
-      <div className="hud-hint">type "help" for controls · try the konami code ↑↑↓↓←→←→BA</div>
       {showHelp && (
         <div className="help-overlay" onClick={() => setShowHelp(false)}>
           <div className="help-overlay__card" onClick={(e) => e.stopPropagation()}>

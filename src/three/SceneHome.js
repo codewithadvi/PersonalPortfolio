@@ -6,7 +6,10 @@ import { NeuralNetwork } from './NeuralNetwork.js';
 import { CircuitNodes, NODE_POSITIONS } from './CircuitNodes.js';
 import { OracleFigure } from './OracleFigure.js';
 
-const HOME_FRAMING = { position: new THREE.Vector3(0, 2, 14), target: new THREE.Vector3(0, 0, 0) };
+// Pulled back a bit further than the tight fit so all 5 nodes plus their
+// CSS2D labels sit comfortably inside the frame with margin, never clipped
+// against the container edges.
+const HOME_FRAMING = { position: new THREE.Vector3(0, 2.2, 16.5), target: new THREE.Vector3(0, 0, 0) };
 
 /**
  * Orchestrates the full "circuit board city" home scene: neural network

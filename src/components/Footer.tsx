@@ -10,7 +10,7 @@ const LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-bg px-6 py-16 sm:px-12 lg:px-24">
+    <footer className="mt-16 border-t border-white/15 bg-bg px-6 py-20 sm:mt-24 sm:px-12 lg:px-24">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="font-display text-xl font-semibold text-ink">{profile.name}</p>

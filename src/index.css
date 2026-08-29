@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@config "../tailwind.config.js";
 
 :root {
   --bg: #050507;
@@ -351,6 +352,17 @@ canvas {
   font-size: 0.72rem;
   letter-spacing: 0.05em;
   opacity: 0.6;
+}
+/* Scoped variant: lives inside the Writings circuit-city box only, anchored
+   to that container instead of the viewport, so it doesn't follow the user
+   down the rest of the page. */
+.hud-hint--local {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  right: 1rem;
+  z-index: 20;
+  max-width: calc(100% - 2rem);
 }
 .help-overlay {
   position: fixed;

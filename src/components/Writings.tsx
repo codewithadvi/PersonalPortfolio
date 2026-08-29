@@ -86,9 +86,13 @@ export default function Writings() {
         </p>
       </motion.div>
 
-      <div className="relative mx-auto h-[85vh] w-full max-w-6xl overflow-hidden rounded-2xl border border-white/10 bg-black/40">
+      <div className="relative mx-auto h-[85vh] min-h-[560px] max-h-[880px] w-full max-w-6xl overflow-hidden rounded-2xl border border-white/10 bg-black/40">
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
         <div ref={labelRef} className="pointer-events-none absolute inset-0 z-[5]" />
+
+        <div className="hud-hint hud-hint--local">
+          type &quot;help&quot; for controls &middot; try the konami code &uarr;&uarr;&darr;&darr;&larr;&rarr;&larr;&rarr;BA
+        </div>
 
         {panel === 'about' && (
           <HoloPanel title="About" onClose={closePanel}>

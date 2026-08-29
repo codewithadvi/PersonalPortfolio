@@ -27,7 +27,7 @@ export class Experience {
     this.scene.background = null;
 
     this.camera = new THREE.PerspectiveCamera(55, w0 / h0, 0.1, 200);
-    this.camera.position.set(0, 2, 14);
+    this.camera.position.set(0, 2.2, 16.5);
 
     this.renderer = new THREE.WebGLRenderer({
       canvas,
