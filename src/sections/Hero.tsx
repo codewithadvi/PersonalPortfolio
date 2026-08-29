@@ -68,7 +68,7 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.7 }}
           className="hero-actions"
         >
-          <a href="#terminal" className="hero-btn cursor-magnet">open terminal</a>
+          <a href="#about" className="hero-btn cursor-magnet">learn more</a>
           <a href="/projects" className="hero-btn hero-btn-ghost cursor-magnet">view projects</a>
         </motion.div>
       </div>

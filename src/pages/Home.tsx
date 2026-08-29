@@ -1,9 +1,9 @@
 import SmoothScroll from '../components/SmoothScroll';
 import Footer from '../components/Footer';
 import Hero from '../sections/Hero';
-import Terminal from '../sections/Terminal';
-import DesktopOS from '../sections/DesktopOS';
-import FigTree from '../sections/FigTree';
+import About from '../sections/About';
+import Experience from '../sections/Experience';
+import ProjectsTeaser from '../sections/ProjectsTeaser';
 import PublicationsStrip from '../sections/PublicationsStrip';
 
 export default function Home() {
@@ -11,9 +11,9 @@ export default function Home() {
     <SmoothScroll>
       <main>
         <Hero />
-        <Terminal />
-        <DesktopOS />
-        <FigTree />
+        <About />
+        <Experience />
+        <ProjectsTeaser />
         <PublicationsStrip />
       </main>
       <Footer />
