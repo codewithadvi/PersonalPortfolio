@@ -19,6 +19,7 @@ export class Experience {
     this.tier = detectPerformanceTier();
     this.clock = new THREE.Clock();
     this.updateCallbacks = new Set();
+    this.resizeCallbacks = new Set();
     this.disposed = false;
 
     const [w0, h0] = this.getSize();
@@ -100,11 +101,21 @@ export class Experience {
     this.renderer.setSize(w, h);
     this.composer.setSize(w, h);
     this.labelRenderer.setSize(w, h);
+    for (const cb of this.resizeCallbacks) cb(w / h);
   };
 
   onUpdate(fn) {
     this.updateCallbacks.add(fn);
     return () => this.updateCallbacks.delete(fn);
+  }
+
+  // Subscribed callbacks fire immediately with the current aspect, then again
+  // on every resize/ResizeObserver tick, so consumers can keep framing correct
+  // (e.g. widening camera distance) at any container aspect ratio.
+  onResizeAspect(fn) {
+    this.resizeCallbacks.add(fn);
+    fn(this.camera.aspect);
+    return () => this.resizeCallbacks.delete(fn);
   }
 
   animate() {
