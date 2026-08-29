@@ -8,7 +8,7 @@ export default function PublicationsStrip() {
     <section className="section" id="publications">
       <div className="container">
         <Reveal>
-          <div className="eyebrow">06 — on the record</div>
+          <div className="eyebrow">05 — on the record</div>
           <h2 className="section-title">Papers &amp; podiums.</h2>
           <p className="section-sub">Six publications, three hackathon wins, and a growing pull toward AI safety.</p>
         </Reveal>

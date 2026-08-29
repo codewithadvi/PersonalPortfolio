@@ -63,7 +63,7 @@
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: clamp(1.8rem, 4vw, 3rem);
-  background: radial-gradient(circle at 10% 0%, rgba(111, 179, 160, 0.08), transparent 55%);
+  background: radial-gradient(circle at 10% 0%, rgba(34, 211, 238, 0.08), transparent 55%);
 }
 
 .direction-body {

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { profile, experience, skills } from '../data/resume';
 import Reveal from '../components/Reveal';
+import GaltonBoard from './GaltonBoard';
 import './Terminal.css';
 
 const ASCII = String.raw`
@@ -12,7 +13,7 @@ const ASCII = String.raw`
   ╚═╝  ╚═╝╚═════╝
 `;
 
-type Line = { type: 'out' | 'cmd' | 'err'; text: string };
+type Line = { type: 'out' | 'cmd' | 'err' | 'widget'; text: string };
 
 const HELP = `available commands:
   help                 show this list
@@ -22,6 +23,7 @@ const HELP = `available commands:
   experience             list all roles
   experience <company>   detail one role (isro / auv / quinbay / aiexecute)
   contact                ways to reach me
+  clt                    drop some balls, watch a bell curve form
   sudo hire-me           ???
   clear                  clear the screen`;
 
@@ -100,6 +102,11 @@ permission granted.
         ];
       }
       return [{ type: 'err', text: `sudo: ${arg || '(nothing)'}: command not found` }];
+    case 'clt':
+      return [
+        { type: 'out', text: 'each ball bounces left/right off every peg at random — enough of them, and it converges on a bell curve. that\'s the central limit theorem.' },
+        { type: 'widget', text: 'clt' },
+      ];
     case 'clear':
       return [];
     default:
@@ -175,7 +182,7 @@ export default function Terminal() {
           <h2 className="section-title">Poke around.</h2>
           <p className="section-sub">
             A real, typeable terminal. Try <code>whoami</code>, <code>experience isro</code>,
-            or take the shortcut with <code>sudo hire-me</code>.
+            <code>clt</code>, or take the shortcut with <code>sudo hire-me</code>.
           </p>
         </Reveal>
 
@@ -189,18 +196,24 @@ export default function Terminal() {
             </div>
             <div className="term-body" ref={bodyRef}>
               {booted &&
-                lines.map((l, i) => (
-                  <div key={i} className={`term-line term-${l.type}`}>
-                    {l.type === 'cmd' ? (
-                      <>
-                        <span className="term-prompt">➜ ~ </span>
-                        {l.text}
-                      </>
-                    ) : (
-                      l.text
-                    )}
-                  </div>
-                ))}
+                lines.map((l, i) =>
+                  l.type === 'widget' ? (
+                    <div key={i} className="term-line">
+                      <GaltonBoard />
+                    </div>
+                  ) : (
+                    <div key={i} className={`term-line term-${l.type}`}>
+                      {l.type === 'cmd' ? (
+                        <>
+                          <span className="term-prompt">➜ ~ </span>
+                          {l.text}
+                        </>
+                      ) : (
+                        l.text
+                      )}
+                    </div>
+                  )
+                )}
               <div className="term-line term-input-row">
                 <span className="term-prompt">➜ ~ </span>
                 <input

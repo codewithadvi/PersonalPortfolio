@@ -1,42 +1,56 @@
 import { useRef, useMemo } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
+import { MeshDistortMaterial } from '@react-three/drei';
 import * as THREE from 'three';
 
-function ParticleField() {
-  const pointsRef = useRef<THREE.Points>(null);
-  const count = 1400;
+function DistortBlob() {
+  const meshRef = useRef<THREE.Mesh>(null);
+  const target = useRef({ x: 0, y: 0 });
 
-  const [positions, speeds] = useMemo(() => {
+  useFrame((state, delta) => {
+    if (!meshRef.current) return;
+    target.current.x = state.pointer.x;
+    target.current.y = state.pointer.y;
+    meshRef.current.rotation.y += delta * 0.15 + target.current.x * 0.01;
+    meshRef.current.rotation.x += (target.current.y * 0.6 - meshRef.current.rotation.x) * 0.04;
+    meshRef.current.position.x += (target.current.x * 0.6 - meshRef.current.position.x) * 0.03;
+    meshRef.current.position.y += (-target.current.y * 0.3 - meshRef.current.position.y) * 0.03;
+  });
+
+  return (
+    <mesh ref={meshRef}>
+      <icosahedronGeometry args={[1.35, 8]} />
+      <MeshDistortMaterial
+        color="#8b5cf6"
+        emissive="#4c1d95"
+        emissiveIntensity={0.4}
+        roughness={0.15}
+        metalness={0.4}
+        distort={0.45}
+        speed={1.6}
+      />
+    </mesh>
+  );
+}
+
+function DriftParticles() {
+  const pointsRef = useRef<THREE.Points>(null);
+  const count = 900;
+
+  const positions = useMemo(() => {
     const pos = new Float32Array(count * 3);
-    const spd = new Float32Array(count);
     for (let i = 0; i < count; i++) {
       pos[i * 3] = (Math.random() - 0.5) * 16;
       pos[i * 3 + 1] = (Math.random() - 0.5) * 10;
       pos[i * 3 + 2] = (Math.random() - 0.5) * 10;
-      spd[i] = 0.05 + Math.random() * 0.15;
     }
-    return [pos, spd];
+    return pos;
   }, []);
-
-  const mouse = useRef({ x: 0, y: 0 });
 
   useFrame((state, delta) => {
     if (!pointsRef.current) return;
-    const geo = pointsRef.current.geometry;
-    const arr = geo.attributes.position.array as Float32Array;
-    const t = state.clock.elapsedTime;
-
-    for (let i = 0; i < count; i++) {
-      arr[i * 3 + 1] += Math.sin(t * 0.3 + i) * 0.0006;
-      arr[i * 3] += Math.cos(t * 0.2 + i) * speeds[i] * 0.0015;
-    }
-    geo.attributes.position.needsUpdate = true;
-
-    mouse.current.x = state.pointer.x;
-    mouse.current.y = state.pointer.y;
-
-    pointsRef.current.rotation.y += delta * 0.02 + mouse.current.x * 0.0006;
-    pointsRef.current.rotation.x += (mouse.current.y * 0.15 - pointsRef.current.rotation.x) * 0.02;
+    pointsRef.current.rotation.y += delta * 0.025 + state.pointer.x * 0.0008;
+    pointsRef.current.rotation.x += (state.pointer.y * 0.1 - pointsRef.current.rotation.x) * 0.02;
   });
 
   return (
@@ -44,42 +58,8 @@ function ParticleField() {
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
-      <pointsMaterial
-        size={0.028}
-        color="#e8a33d"
-        transparent
-        opacity={0.55}
-        sizeAttenuation
-        depthWrite={false}
-      />
+      <pointsMaterial size={0.026} color="#22d3ee" transparent opacity={0.5} sizeAttenuation depthWrite={false} />
     </points>
-  );
-}
-
-function DriftLines() {
-  const ref = useRef<THREE.LineSegments>(null);
-  const geometry = useMemo(() => {
-    const g = new THREE.BufferGeometry();
-    const points: number[] = [];
-    for (let i = 0; i < 40; i++) {
-      const x = (Math.random() - 0.5) * 14;
-      const y = (Math.random() - 0.5) * 8;
-      const z = (Math.random() - 0.5) * 8;
-      points.push(x, y, z, x + (Math.random() - 0.5) * 0.6, y + (Math.random() - 0.5) * 0.6, z);
-    }
-    g.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
-    return g;
-  }, []);
-
-  useFrame((state) => {
-    if (!ref.current) return;
-    ref.current.rotation.y = state.clock.elapsedTime * 0.015;
-  });
-
-  return (
-    <lineSegments ref={ref} geometry={geometry}>
-      <lineBasicMaterial color="#6fb3a0" transparent opacity={0.18} />
-    </lineSegments>
   );
 }
 
@@ -91,8 +71,11 @@ export default function HeroCanvas() {
       gl={{ antialias: true, alpha: true }}
       style={{ position: 'absolute', inset: 0 }}
     >
-      <ParticleField />
-      <DriftLines />
+      <ambientLight intensity={0.4} />
+      <pointLight position={[3, 2, 4]} intensity={2.2} color="#a78bfa" />
+      <pointLight position={[-3, -2, -2]} intensity={1.6} color="#22d3ee" />
+      <DistortBlob />
+      <DriftParticles />
     </Canvas>
   );
 }

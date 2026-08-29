@@ -1,34 +1,46 @@
-.galton-wrap {
-  margin-top: 2.5rem;
+.clt-widget {
+  margin-top: 0.9rem;
   border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--bg-soft);
-  padding: 1rem 1rem 1.4rem;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  padding: 0.8rem 0.9rem 1rem;
+  max-width: 320px;
+}
+
+.clt-widget-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.02em;
+}
+
+.clt-widget-count {
+  color: var(--cyan);
 }
 
 .galton-canvas {
   display: block;
   width: 100%;
-  border-radius: 8px;
+  border-radius: 6px;
+  background: var(--bg-soft);
 }
 
 .galton-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.6rem;
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
+  gap: 0.8rem;
+  margin-top: 0.7rem;
 }
 
 .galton-slider {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  font-size: 0.8rem;
+  gap: 0.3rem;
+  font-size: 0.72rem;
   color: var(--text-dim);
-  min-width: 220px;
 }
 
 .galton-slider strong {
@@ -36,21 +48,16 @@
 }
 
 .galton-slider input[type='range'] {
-  accent-color: var(--accent);
+  accent-color: var(--accent-strong);
+  width: 120px;
 }
 
 .galton-buttons {
   display: flex;
-  gap: 0.7rem;
+  gap: 0.5rem;
 }
 
 .galton-buttons .hero-btn {
-  padding: 0.6rem 1.1rem;
-  font-size: 0.78rem;
-}
-
-.galton-count {
-  font-size: 0.78rem;
-  color: var(--text-faint);
-  margin-left: auto;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.7rem;
 }
