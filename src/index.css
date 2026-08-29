@@ -406,3 +406,81 @@ canvas {
   cursor: pointer;
   text-shadow: 0 0 6px var(--cyan);
 }
+
+/* ---------- loading intro (percentage counter) ---------- */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg, #050508);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.loading-screen--out {
+  opacity: 0;
+  transform: translateY(-6%);
+  pointer-events: none;
+}
+.loading-marquee {
+  position: absolute;
+  top: 8%;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  color: var(--dim);
+  opacity: 0.5;
+}
+.loading-marquee span {
+  display: inline-block;
+  animation: loading-marquee-scroll 14s linear infinite;
+}
+@keyframes loading-marquee-scroll {
+  from { transform: translateX(0%); }
+  to { transform: translateX(-100%); }
+}
+.loading-count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-family: var(--font-display, sans-serif);
+}
+.loading-count__label {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--dim);
+}
+.loading-count__num {
+  font-size: clamp(3rem, 10vw, 6rem);
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.loading-bar {
+  width: min(320px, 60vw);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.loading-bar__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan), var(--purple), var(--pink));
+  transition: width 0.15s ease-out;
+}
+
+/* ---------- split-text reveal helpers (GSAP ScrollTrigger driven) ---------- */
+.split-char {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+.split-line {
+  display: block;
+  overflow: hidden;
+}

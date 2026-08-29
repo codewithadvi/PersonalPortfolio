@@ -89,6 +89,93 @@ All copy (experience, projects, tech stacks, contact links, positioning
 language) is sourced from `src/data/resume.ts` — nothing here fabricates
 titles, metrics, or credentials.
 
+## Reference-site port (redoyanulhaque.me structure/interaction patterns)
+
+A fresh clone of the reference site (`ref-portfolio`) was read section-by-section
+and its **structural/animation techniques** — not its content — were ported
+into this repo, using only real data from `src/data/resume.ts`:
+
+1. **Loading intro** (`src/components/Loading.tsx`, wired in `src/App.tsx`) —
+   ports the reference's `Loading.tsx` + `LoadingProvider.tsx` "LOADING XX%"
+   signature moment: a randomized percentage counter, a marquee strip, and a
+   progress bar, fading out into the hero. Simplified to local component
+   state instead of a full context provider (not needed at our scope), and
+   skipped under 768px width exactly like the reference does.
+2. **Cursor** — `src/components/CustomCursor.tsx` was already a dot + lerped,
+   magnetizing ring (same technique as reference `Cursor.tsx`'s
+   `mousePos`/`cursorPos` lerp-toward-target loop and hover-triggered
+   `data-cursor` style state); left as-is, confirmed equivalent.
+3. **Hero rhythm** — added `src/components/SocialRail.tsx`, a fixed
+   left-edge vertical icon rail (LinkedIn/GitHub/Medium from `resume.ts`),
+   echoing the reference's `icons-section` beside its `Landing.tsx`. Existing
+   `Nav.tsx` already carries the top bar (mark / route links / "say hi"
+   mailto CTA) in the same rhythm as the reference `Navbar.tsx`.
+4. **3D centerpiece** — no `.glb` asset is available, so `Hero.tsx`'s
+   `@react-three/fiber` particle field remains the procedural centerpiece.
+   It already implements the same *technique* as the reference's
+   `Character/Scene.tsx` + `mouseUtils.ts`: continuous idle motion each
+   frame (`useFrame`) plus pointer-driven rotation/tilt
+   (`pointer.x`/`pointer.y` drive `rotation.y`/`rotation.x`). A real `.glb`
+   character can be dropped in later the same way `OracleFigure.js` was
+   built procedurally in `src/three/` — swap `ParticleField` for a loaded
+   `useGLTF` mesh and reuse the same pointer-driven rotation lines.
+5. **Experience timeline** — `src/components/Experience.tsx` was rebuilt to
+   match `Career.tsx` + `utils/GsapScroll.ts`'s `setAllTimeline()` exactly:
+   a vertical line (`.exp-line`) that draws top-to-bottom via
+   `scaleY: 0 → 1` scrubbed to scroll position, each entry (`.exp-row`)
+   alternating slide-in direction (even rows from the left, odd from the
+   right), and tag pills (`.exp-tag`) staggering in after each row lands —
+   all via `gsap` + `ScrollTrigger` inside a `gsap.context` for clean
+   teardown.
+6. **Work/Projects section** — compared against reference `Work.tsx` /
+   `WorkImage.tsx`: our existing horizontal-scroll track, `0N` index
+   numbering, category tag, "Tools and features" label, and "See All Works"
+   CTA card already matched the reference's card anatomy; the heading was
+   switched from a `framer-motion` fade to the shared GSAP split-reveal
+   (`.split-reveal`) for consistency with the rest of the page.
+7. **Tech stack section** — new `src/components/TechStack.tsx`, added to
+   `Home.tsx` between Work and Writings. Structurally mirrors the reference
+   `TechStackNew.tsx` grouped-grid/hover-lift pattern, using real skill
+   categories from `resume.ts` (`languages`, `ml`, `nlp`, `agents`,
+   `vision`, `infra`, `robotics`) instead of a devicon pyramid we have no
+   asset set for.
+8. **GSAP ScrollTrigger + text-splitting** — ported the reference's
+   `utils/textSplitter.ts` verbatim as `src/utils/textSplitter.ts` (a plain
+   chars/words/lines splitter — GSAP's real `SplitText` is a paid Club
+   GreenSock plugin we don't have a license for, so this open equivalent is
+   used everywhere, same as the reference does). A new
+   `src/hooks/useSplitReveal.ts` reproduces the reference's
+   `utils/splitText.ts` char-reveal-on-scroll technique (`ScrollTrigger`
+   `start: 'top 85%'`, `toggleActions: 'play none none reverse'`, blur+y
+   fade-in, per-char stagger) and is applied to every `.split-reveal`
+   heading in `Home.tsx` (Experience, Tech Stack). `Experience.tsx`'s line
+   draw and `Work.tsx`'s existing scroll interactions were left as scoped
+   local `gsap.context`/manual scroll handlers rather than folded into the
+   generic hook, matching how the reference keeps `Career`/`Work` timelines
+   separate from its generic `splitText.ts`.
+9. **Circuit-city Writings section** — left untouched per instructions;
+   only verified its section spacing still reads consistently against the
+   newly GSAP-driven sections above and below it.
+10. **Dependencies** — no new packages were required. `gsap` (with
+    `ScrollTrigger`, both free) and `@react-three/fiber`/`drei` were already
+    installed; nothing in the reference's `package.json` beyond those (and
+    the paid `SplitText`, deliberately not installed) was needed.
+
+### What matches the reference vs. what's an adaptation
+- **Matches the technique closely**: cursor lerp/magnetize, loading
+  percentage-counter intro, timeline line-draw + alternating slide +
+  staggered tags, GSAP ScrollTrigger char-split heading reveals, Work card
+  anatomy, left social rail.
+- **Deliberate adaptations**: no real `.glb` character model (procedural
+  particle field instead, same pointer-reactive technique); our own
+  cyan/purple/pink accent palette (already established, not the reference's
+  colors); tech stack is a grouped-by-category list from real skills rather
+  than a 44-logo devicon pyramid; loading screen uses local component state
+  instead of a full React context provider (same visual/timing behavior,
+  less ceremony for our simpler needs); Lenis smooth-scroll was not added —
+  native `scroll-behavior: smooth` was kept to avoid destabilizing the
+  existing vanilla-Three.js Writings scene's scroll-position assumptions.
+
 ## Running it
 
 ```

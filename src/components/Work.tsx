@@ -53,18 +53,12 @@ export default function Work() {
     <section id="work" className="relative overflow-hidden bg-bg px-6 py-24 sm:px-12 lg:px-24">
       <div className="mx-auto max-w-6xl">
         <div className="mb-12 flex items-end justify-between gap-6">
-          <motion.h2
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.5 }}
-            className="font-display text-3xl font-semibold text-ink sm:text-4xl"
-          >
+          <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl">
             My{' '}
             <span className="bg-gradient-to-r from-cyan via-purple to-pink bg-clip-text text-transparent">
               Work
             </span>
-          </motion.h2>
+          </h2>
 
           <div className="hidden shrink-0 gap-3 sm:flex">
             <button
