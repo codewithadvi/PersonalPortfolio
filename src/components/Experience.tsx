@@ -56,7 +56,7 @@ export default function Experience() {
         );
         gsap.fromTo(
           row.querySelectorAll('.exp-tag'),
-          { opacity: 0, y: 10 },
+          { opacity: 0.35, y: 10 },
           {
             opacity: 1,
             y: 0,
@@ -73,7 +73,19 @@ export default function Experience() {
       });
     }, section);
 
-    return () => ctx.revert();
+    // Guard against triggers whose start position was already scrolled
+    // past before layout/fonts finished settling (e.g. jumping straight
+    // to #experience) — recalc positions once everything is measured so
+    // rows already in view still animate to their visible end state.
+    const refresh = () => ScrollTrigger.refresh();
+    const raf = requestAnimationFrame(refresh);
+    window.addEventListener('load', refresh);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('load', refresh);
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -108,7 +120,7 @@ export default function Experience() {
                 {e.tags.map((t) => (
                   <span
                     key={t}
-                    className="exp-tag rounded-full border border-cyan/30 px-3 py-1 font-mono text-[11px] text-cyan/90"
+                    className="exp-tag rounded-full border border-cyan/50 bg-cyan/10 px-3 py-1 font-mono text-[11px] text-cyan"
                   >
                     {t}
                   </span>
