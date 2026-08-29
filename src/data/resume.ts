@@ -13,7 +13,7 @@ export const profile = {
   email: 'advithiya.duddu@gmail.com',
   phone: '+91 70201 50609',
   links: {
-    linkedin: 'https://linkedin.com/in/advithiya-duddu',
+    linkedin: 'https://www.linkedin.com/in/advithiya-duddu/',
     github: 'https://github.com/codewithadvi',
     medium: 'https://medium.com/@learnwithadvi',
     email: 'mailto:advithiya.duddu@gmail.com',
@@ -212,9 +212,177 @@ export const publications: Publication[] = [
 ];
 
 export const honors = [
-  { title: 'Winner (1st) — Smart India Hackathon (SIH), ISRO problem statement', date: 'Nov 2025' },
-  { title: 'Winner — Google Cloud Gen AI Exchange Hackathon', date: 'Nov 2025' },
-  { title: 'Winner — HackSky (Kaspersky)', date: 'Jul 2025' },
+  {
+    title: 'Winner (1st Place)',
+    event: 'Smart India Hackathon (SIH), ISRO Problem Statement',
+    date: 'November 2025',
+  },
+  {
+    title: 'Winner',
+    event: 'Google Cloud Gen AI Exchange Hackathon',
+    date: 'November 2025',
+  },
+  {
+    title: 'Winner',
+    event: 'HackSky — first-ever hackathon in India organized by Kaspersky',
+    date: 'July 2025',
+  },
+];
+
+export type BlogPost = {
+  title: string;
+  date: string;
+  tags: string[];
+  description: string;
+  url: string;
+};
+
+export const blogPosts: BlogPost[] = [
+  {
+    title: 'How to Train Your Drag-on VRAM: A Low-Rank Masterclass',
+    date: 'May 27, 2026',
+    tags: ['artificial-intelligence', 'deep-learning', 'math', 'machine-learning'],
+    description:
+      'Everything you need to know about LoRA, explained through a model that lost its mind learning wizardry.',
+    url: 'https://medium.com/@learnwithadvi/how-to-train-your-drag-on-vram-a-low-rank-masterclass-0da4f9ba092c',
+  },
+  {
+    title: 'Latent Desires: A Deep Dive into the Soul of Autoencoders and VAEs',
+    date: 'Feb 11, 2026',
+    tags: ['ai', 'llm', 'deep-learning'],
+    description: 'Latent space? More like Lament Space.',
+    url: 'https://medium.com/@learnwithadvi/latent-desires-a-deep-dive-into-the-soul-of-autoencoders-and-vaes-a0f1feb1bfca',
+  },
+  {
+    title: 'A Token of My Affliction: The Hidden Pain Behind Every LLM',
+    date: 'Oct 18, 2025',
+    tags: [],
+    description: 'Sisyphus Had a Boulder, We Have a Tokenizer',
+    url: 'https://medium.com/@learnwithadvi/a-token-of-my-affliction-the-hidden-pain-behind-every-llm-25cc43c480a1',
+  },
+  {
+    title: "Gemma-3n Deep Dive: The Compact Genius of Google's Next-Gen AI",
+    date: 'Jul 19, 2025',
+    tags: ['artificial-intelligence', 'large-language-models', 'google', 'gemma', 'machine-learning'],
+    description: 'Gemma-3n Deconstructed: Speedy Attention, Smarter Residuals & Caching that Remembers',
+    url: 'https://medium.com/@learnwithadvi/gemma-3n-deep-dive-the-compact-genius-of-googles-next-gen-ai-b4e8c02cecb2',
+  },
+  {
+    title: 'Not Just a Postscript: Quantization Before, During, and Beyond',
+    date: 'Jul 5, 2025',
+    tags: ['model-optimization', 'large-language-models', 'artificial-intelligence', 'machine-learning'],
+    description:
+      'The art of shrinking large models — the layers we quantize, the ones we protect, and the subtle rewiring that makes it all still tick',
+    url: 'https://medium.com/@learnwithadvi/not-just-a-postscript-quantization-before-during-and-beyond-eb9238857c90',
+  },
+  {
+    title: 'Quantization Demystified: Honey, I Shrunk the Model (And It Still Works)',
+    date: 'Jun 24, 2025',
+    tags: ['model-optimization', 'artificial-intelligence', 'quantization', 'large-language-models', 'machine-learning'],
+    description: 'A beginner-friendly guide to making large language models run on small machines',
+    url: 'https://medium.com/@learnwithadvi/quantization-demystified-honey-i-shrunk-the-model-and-it-still-works-59682f61191a',
+  },
+];
+
+export type GithubRepo = {
+  name: string;
+  description?: string;
+  language: string;
+  url: string;
+  demo?: string;
+};
+
+export const githubRepos: GithubRepo[] = [
+  {
+    name: 'Ariadne',
+    description:
+      'A production-grade knowledge system that turns your documents into a living semantic graph for AI-powered reasoning, synthesis, and traceable answers.',
+    language: 'Python',
+    url: 'https://github.com/codewithadvi/Ariadne',
+  },
+  {
+    name: 'Dialecta',
+    description:
+      'An AI platform that delivers daily thought-provoking blogs and challenges you with adaptive debates to sharpen your thinking.',
+    language: 'Python',
+    url: 'https://github.com/codewithadvi/Dialecta',
+  },
+  {
+    name: 'Vantage',
+    language: 'Python',
+    url: 'https://github.com/codewithadvi/Vantage',
+    demo: 'https://vantage.streamlit.app/',
+  },
+  {
+    name: 'MNIST-Visualizer',
+    description:
+      'An interactive ML tool that makes neural networks transparent by visualizing how CNNs and DNNs interpret, reason, and fail on handwritten digits.',
+    language: 'HTML',
+    url: 'https://github.com/codewithadvi/MNIST-Visualizer',
+  },
+  {
+    name: 'LexiLearn',
+    description:
+      'Flashcards with context. LexiLearn knows when you almost got it, hints without spoiling, and resurfaces cards right before you\'d forget.',
+    language: 'JavaScript',
+    url: 'https://github.com/codewithadvi/LexiLearn',
+  },
+  {
+    name: 'Explainr',
+    description:
+      'An AI-powered learning tool that forces understanding by making you explain concepts and exposing your knowledge gaps in real time.',
+    language: 'TypeScript',
+    url: 'https://github.com/codewithadvi/Explainr',
+  },
+  {
+    name: 'MemoryPalace',
+    description:
+      'An AI-powered tool that instantly transforms raw ideas, documents, or URLs into structured, interactive mind maps and flowcharts for deeper understanding and clarity.',
+    language: 'TypeScript',
+    url: 'https://github.com/codewithadvi/MemoryPalace',
+    demo: 'https://memory-palace-47.vercel.app/',
+  },
+  {
+    name: 'AeroSentry-Trusted-Aviation-Intelligence',
+    description:
+      'From data to decision in seconds. AeroSentry delivers pilot-ready weather intelligence with automatic hazard detection and route optimization.',
+    language: 'JavaScript',
+    url: 'https://github.com/codewithadvi/AeroSentry-Trusted-Aviation-Intelligence',
+  },
+  {
+    name: 'ResearchLens',
+    description:
+      'AI-powered research assistant that automatically identifies research gaps in academic literature through multi-agent analysis.',
+    language: 'Python',
+    url: 'https://github.com/codewithadvi/ResearchLens',
+  },
+  {
+    name: 'IntelligentCustomerFeedbackAnalyzer-',
+    language: 'Jupyter Notebook',
+    url: 'https://github.com/codewithadvi/IntelligentCustomerFeedbackAnalyzer-',
+  },
+  {
+    name: 'StockAnalyzerMCP',
+    description:
+      'Enterprise MCP server connecting AI assistants to real-time financial markets with intelligent fallback mechanisms and production-grade reliability',
+    language: 'Python',
+    url: 'https://github.com/codewithadvi/StockAnalyzerMCP',
+  },
+  {
+    name: 'Distracted-Driver-Detection',
+    language: 'Jupyter Notebook',
+    url: 'https://github.com/codewithadvi/Distracted-Driver-Detection',
+  },
+  {
+    name: 'Universal-Meta-Learning',
+    language: 'Jupyter Notebook',
+    url: 'https://github.com/codewithadvi/Universal-Meta-Learning',
+  },
+  {
+    name: 'Covid-19-Detection-With-Chest-X-Rays',
+    language: '',
+    url: 'https://github.com/codewithadvi/Covid-19-Detection-With-Chest-X-Rays',
+  },
 ];
 
 export const skills = {

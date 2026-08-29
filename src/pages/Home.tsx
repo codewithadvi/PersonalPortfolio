@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import Hero from '../components/Hero';
 import Experience from '../components/Experience';
 import Work from '../components/Work';
-import TechStack from '../components/TechStack';
+import Honors from '../components/Honors';
 import Writings from '../components/Writings';
 import Footer from '../components/Footer';
 import { useSplitReveal } from '../hooks/useSplitReveal';
@@ -16,7 +16,7 @@ export default function Home() {
       <Hero />
       <Experience />
       <Work />
-      <TechStack />
+      <Honors />
       <Writings />
       <Footer />
     </div>

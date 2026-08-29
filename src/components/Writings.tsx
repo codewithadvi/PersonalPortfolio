@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { SceneHome } from '../three/SceneHome.js';
-import { profile, experience, skills } from '../data/resume';
+import { profile, experience, skills, blogPosts } from '../data/resume';
 import HoloPanel from './HoloPanel';
 
 const SECTIONS = [
@@ -13,17 +12,10 @@ const SECTIONS = [
   { id: 'about', label: 'About' },
 ];
 
-const WRITINGS_LINKS = [
-  { title: 'Field notes from building', sub: 'Occasional write-ups on Medium', url: profile.links.medium },
-  { title: 'ISRO internship, in progress', sub: 'Building in the open, imperfectly', url: profile.links.medium },
-  { title: 'Everything else', sub: 'Full profile on Medium', url: profile.links.medium },
-];
-
 export default function Writings() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const labelRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<SceneHome | null>(null);
-  const navigate = useNavigate();
   const [panel, setPanel] = useState<string | null>(null);
 
   useEffect(() => {
@@ -42,14 +34,22 @@ export default function Writings() {
           return;
         }
         if (id === 'projects') {
-          navigate('/projects');
+          setPanel(null);
+          document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
           return;
         }
         if (id === 'research') {
-          navigate('/research');
+          setPanel(null);
+          document.getElementById('research-interests')?.scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+        if (id === 'writings') {
+          setPanel(null);
+          document.getElementById('blog-posts')?.scrollIntoView({ behavior: 'smooth' });
           return;
         }
         if (id === 'about') {
+          setPanel(null);
           document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' });
           return;
         }
@@ -62,7 +62,7 @@ export default function Writings() {
       scene.dispose();
       sceneRef.current = null;
     };
-  }, [navigate]);
+  }, []);
 
   const closePanel = () => {
     setPanel(null);
@@ -80,9 +80,8 @@ export default function Writings() {
       >
         <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl">Explore</h2>
         <p className="mt-3 max-w-2xl text-sm text-dim sm:text-base">
-          The circuit city &mdash; an interactive 3D scene wired to the rest of this site. Drag
-          to orbit, click a node to jump to Projects or Research, or find the oracle at the
-          center.
+          The circuit city &mdash; an interactive 3D scene wired to the rest of this page. Drag
+          to orbit, click a node to jump to a section, or find the oracle at the center.
         </p>
       </motion.div>
 
@@ -124,19 +123,50 @@ export default function Writings() {
             </p>
           </HoloPanel>
         )}
+      </div>
 
-        {panel === 'writings' && (
-          <HoloPanel title="Writings" onClose={closePanel}>
-            <p>No structured blog archive yet &mdash; writing happens on Medium. These are invitation cards, not fabricated post titles.</p>
-            {WRITINGS_LINKS.map((w) => (
-              <div className="project-block" key={w.title}>
-                <strong style={{ color: 'var(--text)' }}>{w.title}</strong>
-                <p>{w.sub}</p>
-                <a className="holo-link" href={w.url} target="_blank" rel="noreferrer">open on medium &#8599;</a>
+      <div id="blog-posts" className="mx-auto mt-16 max-w-6xl">
+        <h3 className="mb-8 font-display text-2xl font-semibold text-ink sm:text-3xl">
+          Writings on{' '}
+          <span className="bg-gradient-to-r from-cyan via-purple to-pink bg-clip-text text-transparent">
+            Medium
+          </span>
+        </h3>
+        <div className="grid gap-6 sm:grid-cols-2">
+          {blogPosts.map((post, i) => (
+            <motion.a
+              key={post.url}
+              href={post.url}
+              target="_blank"
+              rel="noreferrer"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.5, delay: i * 0.06 }}
+              className="cursor-hover group flex flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cyan/40 hover:shadow-[0_0_30px_rgba(0,240,255,0.12)]"
+            >
+              <div className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-dim/70">
+                {post.date}
               </div>
-            ))}
-          </HoloPanel>
-        )}
+              <h4 className="mb-2 font-display text-lg font-semibold text-ink group-hover:text-cyan">
+                {post.title}
+              </h4>
+              <p className="mb-4 text-sm leading-relaxed text-dim">{post.description}</p>
+              {post.tags.length > 0 && (
+                <div className="mt-auto flex flex-wrap gap-2">
+                  {post.tags.map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-dim"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </motion.a>
+          ))}
+        </div>
       </div>
     </section>
   );

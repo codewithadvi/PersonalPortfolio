@@ -1,11 +1,49 @@
-# Portfolio — Clean Main Flow + Circuit City
+# Portfolio — Single-Page Consolidated Flow + Circuit City
 
-The home page (`/`) is now a conventional, scroll-based portfolio flow built
-in **React + TypeScript + Tailwind CSS + framer-motion**, with the original
-vanilla-Three.js "Neural Circuit Board City" scene kept intact but relocated
-into a bounded section near the bottom instead of being the entire landing
-page. `/projects` and `/research` remain separate routed pages, each with
-their own lighter vanilla-Three.js scene, unchanged in structure.
+The site is now a single consolidated page at `/` (no more `/projects` or
+`/research` routes) built in **React + TypeScript + Tailwind CSS +
+framer-motion**, with the original vanilla-Three.js "Neural Circuit Board
+City" scene kept intact in a bounded section, its 5 nav nodes now
+smooth-scrolling to in-page sections instead of routing to deleted pages.
+
+## 2026-08-30 consolidation pass
+
+- **Removed** the `projects`/`research` nav tabs (`src/components/Nav.tsx`),
+  the `/projects` and `/research` routes (`src/App.tsx`), and deleted
+  `src/pages/Projects.tsx` and `src/pages/Research.tsx` outright. The AI
+  safety/alignment/mech-interp framing text from the old Research page was
+  preserved verbatim in a new "Research Interests" block.
+- **Removed** the Tech Stack section entirely — deleted
+  `src/components/TechStack.tsx` and its usage in `src/pages/Home.tsx`.
+- **Added `src/components/Honors.tsx`** — an Honors & Awards grid (SIH
+  ISRO 1st place, Google Cloud Gen AI Exchange Hackathon, HackSky/Kaspersky,
+  all from `resume.ts`'s `honors`), plus the folded-in Research Interests
+  block, styled to match the Work carousel's card language.
+- **Rebuilt `src/components/Writings.tsx`**: the circuit-city 3D scene is
+  untouched, but its node clicks now `scrollIntoView` to real page sections
+  (`#hero`, `#work`, `#research-interests`, `#blog-posts`, `#experience`)
+  instead of `useNavigate`-ing to deleted routes. Below the scene, a real
+  grid of the 6 actual Medium posts (title, date, description, tag chips,
+  opens the real Medium URL in a new tab) replaced the old placeholder
+  "check my Medium" invitation cards — sourced from `resume.ts`'s new
+  `blogPosts`.
+- **Extended `src/components/Work.tsx`**: the 3 curated case-study cards
+  (Deepfake Detection, Aletheia, Aether) remain the large featured cards;
+  14 additional public GitHub repos (from `resume.ts`'s new `githubRepos`)
+  were appended as smaller compact cards (name, description, language, live
+  demo link where one exists) in the same horizontal carousel, ending with a
+  "See all repos on GitHub →" CTA card linking to
+  `https://github.com/codewithadvi`, replacing the old `/projects` link.
+- **Verified contact links**: LinkedIn corrected to
+  `https://www.linkedin.com/in/advithiya-duddu/` in `resume.ts` (was missing
+  `www.` and trailing slash); GitHub was already
+  `https://github.com/codewithadvi`. Both `Footer.tsx` and `Writings.tsx`'s
+  About panel read these from `resume.ts`, so no further changes needed
+  there.
+
+The sections below describing the original build (Hero → Experience → Work
+→ Writings → Footer flow, cursor, loading intro, GSAP timeline, etc.) still
+apply except where superseded above.
 
 ## Main flow (`/`) — `src/pages/Home.tsx`
 

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { projects } from '../data/resume';
+import { projects, githubRepos } from '../data/resume';
 
 const CATEGORIES: Record<string, string> = {
   deepfake: 'AI / Deepfake Detection',
@@ -97,7 +96,7 @@ export default function Work() {
             className="cursor-hover group relative w-[85vw] shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-8 transition-all duration-300 hover:-translate-y-1 hover:border-cyan/40 hover:shadow-[0_0_30px_rgba(0,240,255,0.12)] sm:w-[420px]"
             style={{ scrollSnapAlign: 'start' }}
           >
-            <Link to={`/projects#${p.id}`} className="block">
+            <div>
               <div className="mb-6 font-display text-6xl font-bold text-white/10">
                 {String(i + 1).padStart(2, '0')}
               </div>
@@ -110,31 +109,70 @@ export default function Work() {
                 Tools and features
               </div>
               <p className="text-sm leading-relaxed text-dim/90">{p.tech.join(', ')}</p>
-            </Link>
+            </div>
           </motion.div>
         ))}
 
-        <motion.div
+        {githubRepos.map((r, i) => (
+          <motion.a
+            key={r.name}
+            href={r.url}
+            target="_blank"
+            rel="noreferrer"
+            data-work-card
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.4, delay: i * 0.04 }}
+            className="cursor-hover group relative flex w-[70vw] shrink-0 flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-white/[0.02] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-cyan/40 hover:shadow-[0_0_24px_rgba(0,240,255,0.1)] sm:w-[280px]"
+            style={{ scrollSnapAlign: 'start' }}
+          >
+            <div>
+              <h4 className="mb-2 font-display text-lg font-semibold text-ink">{r.name}</h4>
+              <p className="mb-4 text-xs leading-relaxed text-dim">
+                {r.description ?? 'No description provided.'}
+              </p>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-cyan/80">
+                {r.language || '—'}
+              </span>
+              {r.demo && (
+                <a
+                  href={r.demo}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="cursor-hover font-mono text-[11px] text-pink/80 hover:text-pink"
+                >
+                  live demo ↗
+                </a>
+              )}
+            </div>
+          </motion.a>
+        ))}
+
+        <motion.a
+          href="https://github.com/codewithadvi"
+          target="_blank"
+          rel="noreferrer"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.5, delay: projects.length * 0.08 }}
-          className="flex w-[85vw] shrink-0 flex-col items-center justify-center gap-5 rounded-2xl border border-white/10 bg-white/[0.02] p-8 text-center sm:w-[420px]"
+          transition={{ duration: 0.5 }}
+          className="cursor-hover flex w-[85vw] shrink-0 flex-col items-center justify-center gap-5 rounded-2xl border border-white/10 bg-white/[0.02] p-8 text-center sm:w-[420px]"
           style={{ scrollSnapAlign: 'start' }}
         >
           <div>
             <p className="font-display text-xl font-semibold text-ink">Want to see more?</p>
             <p className="mt-2 text-sm leading-relaxed text-dim">
-              Explore all of my projects and creations
+              See all repos on GitHub
             </p>
           </div>
-          <Link
-            to="/projects"
-            className="cursor-hover rounded-full border border-cyan/40 bg-cyan/10 px-6 py-3 font-mono text-sm text-cyan transition-colors hover:bg-cyan/20"
-          >
-            See All Works →
-          </Link>
-        </motion.div>
+          <span className="rounded-full border border-cyan/40 bg-cyan/10 px-6 py-3 font-mono text-sm text-cyan transition-colors hover:bg-cyan/20">
+            See all repos on GitHub →
+          </span>
+        </motion.a>
       </div>
 
       <div className="mx-auto mt-8 max-w-6xl px-6 sm:px-0">
