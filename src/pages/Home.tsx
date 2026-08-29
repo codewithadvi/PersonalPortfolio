@@ -1,6 +1,6 @@
 import Hero from '../components/Hero';
 import Experience from '../components/Experience';
-import Projects from '../components/Projects';
+import Work from '../components/Work';
 import Writings from '../components/Writings';
 import Footer from '../components/Footer';
 
@@ -9,7 +9,7 @@ export default function Home() {
     <div id="hero" className="relative w-full bg-bg">
       <Hero />
       <Experience />
-      <Projects />
+      <Work />
       <Writings />
       <Footer />
     </div>
