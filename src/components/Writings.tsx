@@ -1,9 +1,76 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { SceneHome } from '../three/SceneHome.js';
-import { profile, experience, skills, blogPosts } from '../data/resume';
+import { profile, experience, skills, blogPosts, type BlogPost } from '../data/resume';
 import HoloPanel from './HoloPanel';
-import EvervaultCard from './EvervaultCard';
+
+function BlogFlipCard({ post, index }: { post: BlogPost; index: number }) {
+  const [flipped, setFlipped] = useState(false);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.5, delay: index * 0.06 }}
+      className="cursor-hover h-56 [perspective:1200px]"
+      onMouseEnter={() => setFlipped(true)}
+      onMouseLeave={() => setFlipped(false)}
+      onClick={() => setFlipped((f) => !f)}
+    >
+      <motion.div
+        className="relative h-full w-full"
+        style={{ transformStyle: 'preserve-3d' }}
+        animate={{ rotateY: flipped ? 180 : 0 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {/* front face */}
+        <div
+          className="absolute inset-0 flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.02] p-6 [backface-visibility:hidden]"
+        >
+          <div>
+            <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-full border border-cyan/40 bg-cyan/10 font-mono text-sm text-cyan">
+              #
+            </div>
+            <h4 className="font-display text-lg font-semibold text-ink">{post.title}</h4>
+          </div>
+          <div className="font-mono text-xs uppercase tracking-[0.2em] text-dim/70">{post.date}</div>
+        </div>
+
+        {/* back face */}
+        <div
+          className="absolute inset-0 flex flex-col justify-between rounded-2xl border border-cyan/40 bg-[#120c06] p-6 [backface-visibility:hidden]"
+          style={{ transform: 'rotateY(180deg)' }}
+        >
+          <div>
+            <p className="text-sm leading-relaxed text-dim">{post.description}</p>
+            {post.tags.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {post.tags.slice(0, 4).map((t) => (
+                  <span
+                    key={t}
+                    className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[10px] text-dim"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+          <a
+            href={post.url}
+            target="_blank"
+            rel="noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="cursor-hover font-mono text-xs text-cyan hover:text-amber"
+          >
+            Read on Medium →
+          </a>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
 
 const SECTIONS = [
   { id: 'home', label: 'Home' },
@@ -135,39 +202,7 @@ export default function Writings() {
         </h3>
         <div className="grid gap-6 sm:grid-cols-2">
           {blogPosts.map((post, i) => (
-            <motion.a
-              key={post.url}
-              href={post.url}
-              target="_blank"
-              rel="noreferrer"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.5, delay: i * 0.06 }}
-              className="cursor-hover group flex flex-col rounded-2xl border border-white/10 bg-white/[0.02] transition-all duration-300 hover:-translate-y-1 hover:border-cyan/40 hover:shadow-[0_0_30px_rgba(0,240,255,0.12)]"
-            >
-              <EvervaultCard className="flex flex-1 flex-col rounded-2xl p-6" radius={180}>
-                <div className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-dim/70">
-                  {post.date}
-                </div>
-                <h4 className="mb-2 font-display text-lg font-semibold text-ink group-hover:text-cyan">
-                  {post.title}
-                </h4>
-                <p className="mb-4 text-sm leading-relaxed text-dim">{post.description}</p>
-                {post.tags.length > 0 && (
-                  <div className="mt-auto flex flex-wrap gap-2">
-                    {post.tags.map((t) => (
-                      <span
-                        key={t}
-                        className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-dim"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </EvervaultCard>
-            </motion.a>
+            <BlogFlipCard key={post.url} post={post} index={i} />
           ))}
         </div>
       </div>

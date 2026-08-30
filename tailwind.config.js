@@ -4,13 +4,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: '#050507',
-        cyan: '#00f0ff',
-        pink: '#ff00aa',
-        purple: '#9d00ff',
-        amber: '#ff9d00',
-        ink: '#eef6ff',
-        dim: '#9aa5c0',
+        bg: '#08060a',
+        cyan: '#ffb020',
+        pink: '#ff6b35',
+        purple: '#e8590c',
+        amber: '#ffd580',
+        ink: '#fff3e6',
+        dim: '#b8a892',
       },
       fontFamily: {
         display: ['Unbounded', 'Bricolage Grotesque', 'Segoe UI', 'sans-serif'],

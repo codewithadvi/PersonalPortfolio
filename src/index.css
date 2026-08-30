@@ -2,13 +2,13 @@
 @config "../tailwind.config.js";
 
 :root {
-  --bg: #050507;
-  --cyan: #00f0ff;
-  --pink: #ff00aa;
-  --purple: #9d00ff;
-  --amber: #ff9d00;
-  --text: #eef6ff;
-  --text-dim: #9aa5c0;
+  --bg: #08060a;
+  --cyan: #ffb020;
+  --pink: #ff6b35;
+  --purple: #e8590c;
+  --amber: #ffd580;
+  --text: #fff3e6;
+  --text-dim: #b8a892;
   --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
   --font-display: 'Unbounded', 'Bricolage Grotesque', 'Segoe UI', sans-serif;
 }
@@ -98,8 +98,8 @@ h1, h2, h3, h4 {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  border: 1px solid rgba(0, 240, 255, 0.6);
-  background: rgba(0, 240, 255, 0.06);
+  border: 1px solid rgba(255, 176, 32, 0.6);
+  background: rgba(255, 176, 32, 0.06);
   pointer-events: none;
   z-index: 9998;
   transform: translate(-50%, -50%);
@@ -110,8 +110,8 @@ h1, h2, h3, h4 {
 .cursor-ring.hovering {
   width: 56px;
   height: 56px;
-  border-color: rgba(255, 0, 170, 0.8);
-  background: rgba(255, 0, 170, 0.08);
+  border-color: rgba(255, 107, 53, 0.8);
+  background: rgba(255, 107, 53, 0.08);
 }
 .cursor-dot.hovering {
   background: var(--pink);
@@ -179,8 +179,8 @@ h1, h2, h3, h4 {
 .scanlines {
   background-image: repeating-linear-gradient(
     0deg,
-    rgba(0, 240, 255, 0.05) 0px,
-    rgba(0, 240, 255, 0.05) 1px,
+    rgba(255, 176, 32, 0.05) 0px,
+    rgba(255, 176, 32, 0.05) 1px,
     transparent 1px,
     transparent 3px
   );
@@ -211,7 +211,7 @@ canvas {
   padding: 1.8rem 2rem 2.2rem;
   background: rgba(6, 8, 16, 0.82);
   border: 1px solid var(--cyan);
-  box-shadow: 0 0 30px rgba(0, 240, 255, 0.35), inset 0 0 40px rgba(0, 240, 255, 0.06);
+  box-shadow: 0 0 30px rgba(255, 176, 32, 0.35), inset 0 0 40px rgba(255, 176, 32, 0.06);
   backdrop-filter: blur(6px);
   color: var(--text);
   animation: holo-in 0.35s ease;
@@ -223,8 +223,8 @@ canvas {
   pointer-events: none;
   background-image: repeating-linear-gradient(
     0deg,
-    rgba(0, 240, 255, 0.06) 0px,
-    rgba(0, 240, 255, 0.06) 1px,
+    rgba(255, 176, 32, 0.06) 0px,
+    rgba(255, 176, 32, 0.06) 1px,
     transparent 1px,
     transparent 3px
   );
@@ -284,7 +284,7 @@ canvas {
   text-decoration: underline;
 }
 .holo-panel .project-block {
-  border-top: 1px solid rgba(0, 240, 255, 0.2);
+  border-top: 1px solid rgba(255, 176, 32, 0.2);
   padding-top: 0.9rem;
   margin-top: 0.9rem;
 }
@@ -297,7 +297,7 @@ canvas {
   padding: 0.9rem 1rem;
   background: rgba(6, 8, 16, 0.75);
   border: 1px solid var(--purple);
-  box-shadow: 0 0 16px rgba(157, 0, 255, 0.35);
+  box-shadow: 0 0 16px rgba(232, 89, 12, 0.35);
   color: var(--text);
   font-family: var(--font-mono);
   transform: translate(-50%, -50%);
@@ -399,7 +399,7 @@ canvas {
 }
 .help-overlay__card {
   border: 1px solid var(--cyan);
-  box-shadow: 0 0 24px rgba(0, 240, 255, 0.3);
+  box-shadow: 0 0 24px rgba(255, 176, 32, 0.3);
   background: rgba(6, 8, 16, 0.9);
   padding: 1.6rem 2rem;
   color: var(--text);
@@ -520,7 +520,7 @@ canvas {
   line-height: 1.15;
   color: var(--cyan);
   text-shadow: 0 0 6px var(--cyan);
-  background: rgba(0, 240, 255, 0.06);
+  background: rgba(255, 176, 32, 0.06);
 }
 .evervault-card__corner {
   position: absolute;
@@ -539,11 +539,11 @@ canvas {
 
 /* ---------- terminal ---------- */
 .terminal-window {
-  border: 1px solid rgba(0, 240, 255, 0.25);
+  border: 1px solid rgba(255, 176, 32, 0.25);
   background: rgba(6, 8, 16, 0.85);
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 0 40px rgba(0, 240, 255, 0.08);
+  box-shadow: 0 0 40px rgba(255, 176, 32, 0.08);
 }
 .terminal-titlebar {
   display: flex;
@@ -575,7 +575,7 @@ canvas {
   width: 6px;
 }
 .terminal-body::-webkit-scrollbar-thumb {
-  background: rgba(0, 240, 255, 0.25);
+  background: rgba(255, 176, 32, 0.25);
   border-radius: 3px;
 }
 .terminal-line-prompt {
@@ -647,15 +647,15 @@ canvas {
   max-height: 86vh;
   overflow-y: auto;
   border-radius: 20px;
-  border: 1px solid rgba(0, 240, 255, 0.25);
+  border: 1px solid rgba(255, 176, 32, 0.25);
   background: #0a0b12;
-  box-shadow: 0 0 60px rgba(0, 240, 255, 0.12);
+  box-shadow: 0 0 60px rgba(255, 176, 32, 0.12);
 }
 .project-modal::-webkit-scrollbar {
   width: 6px;
 }
 .project-modal::-webkit-scrollbar-thumb {
-  background: rgba(0, 240, 255, 0.25);
+  background: rgba(255, 176, 32, 0.25);
   border-radius: 3px;
 }
 

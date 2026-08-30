@@ -6,6 +6,98 @@ framer-motion**, with the original vanilla-Three.js "Neural Circuit Board
 City" scene kept intact in a bounded section, its 5 nav nodes now
 smooth-scrolling to in-page sections instead of routing to deleted pages.
 
+## 2026-08-30 pass 3 — gold/orange palette, Aceternity-style timeline, ripple-distortion hero, ASCII greeting, liquid-glass work carousel, 3D flip blog cards
+
+- **Full palette replacement.** The four accent CSS custom properties in
+  `src/index.css` (`--cyan`, `--pink`, `--purple`, `--amber`) and their
+  matching Tailwind tokens in `tailwind.config.js` were repointed from the
+  old cyan/pink/purple/amber neon set to a warm gold/orange family, keeping
+  the same token *names* so every existing `text-cyan`, `border-cyan/40`,
+  `bg-gradient-to-r from-cyan via-purple to-pink` etc. class across the
+  codebase repaints automatically:
+  - `--cyan` (primary): `#00f0ff` → `#ffb020` (rich amber/gold)
+  - `--pink` (secondary): `#ff00aa` → `#ff6b35` (burnt orange)
+  - `--purple` (tertiary): `#9d00ff` → `#e8590c` (deep burnt orange)
+  - `--amber` (highlight): `#ff9d00` → `#ffd580` (warm cream/gold)
+  - `--bg` deepened slightly to `#08060a`, `--text`/`--text-dim` warmed to
+    `#fff3e6` / `#b8a892` (warm off-white / warm dim, near-black bg kept).
+  - Every hardcoded `rgba(0, 240, 255, …)`, `rgba(255, 0, 170, …)`,
+    `rgba(157, 0, 255, …)` in `src/index.css` (cursor ring, holo-panel glow,
+    datastream card, scanlines, terminal borders, project modal, etc.) was
+    swept to the matching new rgb triples. Hardcoded hex swatches in
+    `src/components/Hero.tsx` (particle field `CYAN`/`PINK`/`PURPLE`
+    `THREE.Color`s) and `src/components/Work.tsx` (`SWATCHES` gradients)
+    were updated too. The loading-screen progress bar
+    (`.loading-bar__fill` in `src/index.css`) already referenced the CSS
+    vars, so it repaints automatically. The retro-green ASCII terminal
+    overlay (`#00ff00`) was left as-is — it's a distinct hacker-terminal
+    easter egg, not part of the accent trio.
+
+- **Experience timeline rebuilt as an "Aceternity Timeline."**
+  `src/components/Experience.tsx` no longer uses GSAP ScrollTrigger for the
+  line-draw; it now uses framer-motion `useScroll`/`useTransform` against a
+  `containerRef`, `offset: ['start 10%', 'end 50%']`, driving a
+  `heightTransform` (0 → measured content height via `ResizeObserver`) and
+  `opacityTransform` (0 → 1 over the first 10% of scroll) on an
+  absolutely-positioned gradient line (`from-cyan via-purple to-transparent`)
+  layered over a static full-height dim guide line
+  (`linear-gradient` transparent→neutral→transparent, CSS `mask-image`).
+  Each entry is `sticky top-32` period/dot on the left, content on the
+  right. Still 100% real data from `src/data/resume.ts` (ISRO, MITB AUV
+  Team, Quinbay, AIExecute) — now also surfaces each entry's `bullets`
+  array, which the old version didn't render.
+
+- **`RippleDistortion` component — real `ogl` WebGL background.** Added the
+  `ogl` dependency (`npm install ogl`) plus
+  `src/components/RippleDistortion.tsx` + `RippleDistortion.css`: a
+  pointer-reactive ripple/displacement background built on `ogl`'s
+  `Renderer`/`Camera`/`Triangle`/`Program`/`Mesh`/`Flowmap` primitives — a
+  `Flowmap` pass accumulates a mouse-velocity displacement field, and a
+  composite fragment shader samples the source texture through that field
+  with a gold/orange tint (`grayscale: true` — luminance is remapped
+  through the tint colour so the ripple reveals a golden-tinted texture)
+  plus a ripple-magnitude glow. Since there's no client-supplied photo in
+  this repo, the source texture is **generated at runtime on a `<canvas>`**
+  (radial gold/orange gradient blobs + subtle noise, exported via
+  `toDataURL`) instead of any external/stock photo — this is called out in
+  a code comment as the spot to swap in a real headshot later if supplied.
+  Mounted in `src/components/Hero.tsx` as the primary full-viewport hero
+  background, replacing the old r3f particle field there; the particle
+  field is kept as the touch-device fallback (gated on the existing
+  `useIsTouch` hook) since ripple distortion needs a real pointer.
+
+- **ASCII "Hi, I'm Advithiya Duddu" moment.** New
+  `src/components/AsciiHero.tsx`, mounted directly after `<Hero />` in
+  `src/pages/Home.tsx`. Renders a fixed block-letter ASCII-art string
+  spelling "HI / I'M / ADVITHIYA DUDDU" inside a `<pre>`, gold/orange
+  gradient-text (`bg-gradient-to-r from-cyan via-purple to-pink
+  bg-clip-text`), with a blur+translate+opacity reveal on mount. A code
+  comment notes this is TEXT ascii-art only (no ASCII photo-portrait —
+  there's no source photo of the client in this repo to convert).
+
+- **Work carousel rebuilt as a "liquid glass" shelf, GitHub CTA card
+  removed.** `src/components/Work.tsx`'s `GlassCard` renders every item —
+  all 3 featured case-study projects *and* all 14 GitHub repos — as one
+  continuous horizontal set of frosted glass cards: `backdrop-blur-xl`,
+  translucent `rgba(255,255,255,0.04)` panel fill, an inset top highlight
+  border via `box-shadow`, and a pointer-tracked radial specular highlight
+  (`useMotionValue` + `onPointerMove` driving a `radial-gradient` position)
+  for the shimmer. Featured project cards stay slightly larger and open
+  the existing detail modal; repo cards link straight out to GitHub /
+  live demo. The old "See all repos on GitHub →" end card is gone — the
+  client asked for it removed since every repo is now inline.
+
+- **Blog cards → 3D flip cards.** `src/components/Writings.tsx`'s
+  `BlogFlipCard` wraps each of the 6 real Medium posts in a
+  `[perspective:1200px]` container; a framer-motion `rotateY` (0↔180,
+  `transformStyle: 'preserve-3d'`) flips on hover (desktop) or click
+  (mobile/tap) to reveal a back face (`backface-visibility: hidden`,
+  pre-rotated 180deg) with the description, tag chips, and a real "Read on
+  Medium →" link to the post's actual URL. Front face shows the title,
+  date, and a small `#` accent mark. All 6 real posts/links/dates/tags are
+  unchanged — only the interaction/visual treatment changed. The
+  circuit-city Three.js scene above it in the same section was untouched.
+
 ## 2026-08-30 pass 2 — interactive terminal, expandable projects, Evervault decrypt cards, cooler cursor
 
 - **Added `src/components/Terminal.tsx`**, a genuinely interactive CLI

@@ -3,11 +3,13 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { motion } from 'framer-motion';
 import { profile } from '../data/resume';
+import RippleDistortion from './RippleDistortion';
+import { useIsTouch } from '../hooks/useIsTouch';
 
 const PARTICLE_COUNT = 1000;
-const CYAN = new THREE.Color('#00f0ff');
-const PINK = new THREE.Color('#ff00aa');
-const PURPLE = new THREE.Color('#9d00ff');
+const CYAN = new THREE.Color('#ffb020');
+const PINK = new THREE.Color('#ff6b35');
+const PURPLE = new THREE.Color('#e8590c');
 
 function ParticleField() {
   const pointsRef = useRef<THREE.Points>(null);
@@ -75,13 +77,26 @@ function ParticleField() {
 }
 
 export default function Hero() {
+  const isTouch = useIsTouch();
+
   return (
     <section className="relative h-screen w-full overflow-hidden bg-bg">
-      <div className="absolute inset-0">
-        <Canvas camera={{ position: [0, 0, 8], fov: 55 }} dpr={[1, 1.5]}>
-          <ParticleField />
-        </Canvas>
-      </div>
+      {/* Interactive ripple-distortion background (client: "hate the current
+          background i need it to be interactive") — replaces the previous
+          particle field as the primary hero background. Disabled on touch
+          devices where there's no pointer to drive the ripple; falls back
+          to the lightweight r3f particle field there instead. */}
+      {isTouch ? (
+        <div className="absolute inset-0">
+          <Canvas camera={{ position: [0, 0, 8], fov: 55 }} dpr={[1, 1.5]}>
+            <ParticleField />
+          </Canvas>
+        </div>
+      ) : (
+        <div className="absolute inset-0">
+          <RippleDistortion tint={[1.0, 0.69, 0.13]} grayscale />
+        </div>
+      )}
 
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-bg" />
 
