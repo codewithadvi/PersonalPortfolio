@@ -75,8 +75,12 @@ const vertexShader = /* glsl */ `
     vec3 pos = position;
 
     if (uEnableWaves) {
-      pos.x = pos.x + (sin(vUv.y * 10.0 + time) * 0.5);
-      pos.y = pos.y + (cos(vUv.x * 10.0 + time) * 0.15);
+      // Amplitudes are scaled down (was 0.5 / 0.15 in local units) so the
+      // wave distortion stays inside the margin fitPlaneToView() reserves
+      // around the text plane instead of periodically pushing the leftmost
+      // glyphs past the camera frustum edge.
+      pos.x = pos.x + (sin(vUv.y * 10.0 + time) * 0.15);
+      pos.y = pos.y + (cos(vUv.x * 10.0 + time) * 0.06);
     }
 
     vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
@@ -225,7 +229,13 @@ class CanvAscii {
    * (plane shorter than the frustum), both of which destroy legibility.
    */
   fitPlaneToView(textAspect: number, width: number, height: number) {
-    const fillFactor = 0.92;
+    // Lowered from 0.92: at 92% fill there was only ~4% margin per side once
+    // the width-based clamp branch kicked in (the common case for a wide
+    // single-line string like "ADVITHIYA DUDDU"), and the vertex shader's
+    // wave displacement (up to 0.5 world units on top of that) was enough to
+    // push the leftmost glyphs outside the camera frustum, clipping "AD".
+    // 0.82 leaves real breathing room on both edges.
+    const fillFactor = 0.82;
     const visibleHeight =
       2 * this.camera.position.z * Math.tan((this.camera.fov * Math.PI) / 360);
     const visibleWidth = visibleHeight * (width / height);
