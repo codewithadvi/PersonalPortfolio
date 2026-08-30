@@ -17,12 +17,13 @@
   pointer-events: none;
   user-select: none;
 
-  /* Gold/orange/cream gradient fill, using the site's gold accent tokens
-     (--cyan #ffb020, --pink #ff6b35, --amber #ffd580) instead of the
-     client-pasted pink/coral/yellow reference values. */
-  background-image: radial-gradient(circle, #ffb020 0%, #ff6b35 50%, #ffd580 100%);
-  -webkit-text-fill-color: transparent;
-  -webkit-background-clip: text;
-  background-clip: text;
-  mix-blend-mode: difference;
+  /* Solid, high-contrast gold fill. The previous gradient-clip +
+     `mix-blend-mode: difference` treatment depended on a solid/opaque
+     backdrop directly behind the <pre> to read correctly — once Hero's own
+     opaque background was removed (to let the sitewide ripple show
+     through), the difference blend was compositing against a low/variable-
+     luminance background and rendering the ASCII art washed out or
+     effectively invisible. Readability wins over the blend-mode gimmick. */
+  color: #ffb020;
+  text-shadow: 0 0 18px rgba(255, 176, 32, 0.35);
 }
