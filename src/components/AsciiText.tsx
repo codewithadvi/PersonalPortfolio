@@ -148,6 +148,13 @@ class AsciiFilter {
     this.canvas.height = this.height;
     this.cols = Math.floor(this.width / (this.fontSize * 0.6));
     this.rows = Math.floor(this.height / this.fontSize);
+    // The <pre> must actually render at `fontSize` px — without this it
+    // stays at the browser default (16px), so the cols/rows grid computed
+    // above (sized for `fontSize`-px cells) gets displayed roughly 2x too
+    // large, overflows the container, and is clipped to an illegible
+    // top-left fragment instead of the full letterforms.
+    this.pre.style.fontSize = `${this.fontSize}px`;
+    this.pre.style.lineHeight = `${this.fontSize}px`;
   }
 
   render(scene: THREE.Scene, camera: THREE.Camera) {
@@ -206,6 +213,33 @@ class CanvAscii {
   mouse = { x: 0, y: 0 };
   animationFrameId = 0;
   time = 0;
+  textAspect = 1;
+
+  /**
+   * Contain-fit the text plane inside the camera's visible frustum at its
+   * fixed z-distance, for the given container width/height, instead of
+   * relying on a fixed `planeBaseHeight` constant that only fit one
+   * particular container aspect ratio. Without this, a wide single-line
+   * string like "ADVITHIYA DUDDU" either got clipped left/right (plane
+   * wider than the frustum) or under-filled the frame vertically
+   * (plane shorter than the frustum), both of which destroy legibility.
+   */
+  fitPlaneToView(textAspect: number, width: number, height: number) {
+    const fillFactor = 0.92;
+    const visibleHeight =
+      2 * this.camera.position.z * Math.tan((this.camera.fov * Math.PI) / 360);
+    const visibleWidth = visibleHeight * (width / height);
+
+    let planeHeight = visibleHeight * fillFactor;
+    let planeWidth = planeHeight * textAspect;
+
+    if (planeWidth > visibleWidth * fillFactor) {
+      planeWidth = visibleWidth * fillFactor;
+      planeHeight = planeWidth / textAspect;
+    }
+
+    return { planeWidth, planeHeight };
+  }
 
   constructor(
     opts: {
@@ -247,8 +281,8 @@ class CanvAscii {
     texture.needsUpdate = true;
 
     const textAspect = this.canvasTxt.width / this.canvasTxt.height;
-    const planeHeight = this.planeBaseHeight;
-    const planeWidth = planeHeight * textAspect;
+    this.textAspect = textAspect;
+    const { planeWidth, planeHeight } = this.fitPlaneToView(textAspect, width, height);
 
     const geometry = new THREE.PlaneGeometry(planeWidth, planeHeight, 36, 36);
     const material = new THREE.ShaderMaterial({
@@ -283,6 +317,13 @@ class CanvAscii {
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     this.filter.setSize(width, height);
+
+    // Re-fit the plane to the new frustum so a viewport/container resize
+    // (e.g. crossing a Tailwind breakpoint) doesn't leave the plane
+    // clipped or shrunk relative to the newly sized frame.
+    const { planeWidth, planeHeight } = this.fitPlaneToView(this.textAspect, width, height);
+    this.mesh.geometry.dispose();
+    this.mesh.geometry = new THREE.PlaneGeometry(planeWidth, planeHeight, 36, 36);
   }
 
   updateRotation() {

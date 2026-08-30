@@ -28,10 +28,10 @@ export default function Hero() {
               </h1>
             </div>
           ) : (
-            <div className="h-[220px] w-full sm:h-[280px] lg:h-[420px]">
+            <div className="mb-6 h-[180px] w-full sm:h-[220px] lg:mb-8 lg:h-[260px]">
               <AsciiText
                 text="ADVITHIYA DUDDU"
-                asciiFontSize={7}
+                asciiFontSize={4}
                 textFontSize={140}
                 textColor="#fdf9f3"
                 planeBaseHeight={7}
@@ -44,7 +44,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="mt-4 font-mono text-xs uppercase tracking-[0.3em] text-cyan/80"
+            className="font-mono text-xs uppercase tracking-[0.3em] text-cyan/80"
           >
             {profile.location}
           </motion.p>
