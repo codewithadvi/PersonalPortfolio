@@ -1,3 +1,65 @@
+## 2026-08-30 pass 4 — real Three.js ASCII hero, client photo, sitewide gold ripple background
+
+- **Hero IS the ASCII art now.** Deleted `src/components/AsciiHero.tsx` (the
+  old hand-built block-letter `<pre>` ASCII greeting stacked as its own
+  section below Hero) and its usage in `src/pages/Home.tsx`. Rewrote
+  `src/components/Hero.tsx` so the full-viewport landing section's primary
+  content *is* the ASCII text art — no separate "Hi, I'm Advithiya Duddu"
+  block stacked above/below a distinct ASCII section anymore.
+- **New `src/components/AsciiText.tsx` + `AsciiText.css`** — a real
+  Three.js canvas-to-ASCII renderer (not pre-formatted strings): a
+  `CanvasTxt` class draws the text to an offscreen canvas (IBM Plex Mono,
+  added via the Google Fonts `<link>` in `index.html`), a `CanvAscii` class
+  builds a `THREE.PerspectiveCamera`/`Scene`, a `PlaneGeometry(_, _, 36, 36)`
+  textured with a `THREE.CanvasTexture` of that canvas, and a
+  `THREE.ShaderMaterial` whose vertex shader applies sine/cosine wave
+  displacement driven by `uTime` (gated by `uEnableWaves`) and whose
+  fragment shader does a chromatic-aberration-style RGB channel offset
+  sample. An `AsciiFilter` class renders the WebGL scene to a hidden
+  canvas, reads back pixel luminance via `getImageData`, maps it onto the
+  charset `' .'\`^",:;Il!i~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$'`,
+  and writes the ASCII grid into a `<pre>` overlay. Mouse movement (tracked
+  via `window` pointermove) drives both mesh rotation and a `hue-rotate()`
+  CSS filter on the `<pre>` based on angle-from-center. Lazy-inits only
+  when visible (`IntersectionObserver`) and resizes via `ResizeObserver`,
+  with full dispose-on-unmount cleanup. Props: `text`, `asciiFontSize`
+  (default 8), `textFontSize` (default 200), `textColor` (default
+  `#fdf9f3`), `planeBaseHeight` (default 8), `enableWaves` (default true).
+  The `<pre>`'s gradient text-fill (`AsciiText.css`) uses
+  `mix-blend-mode: difference` with a radial gradient recolored to the
+  site's existing gold tokens — `#ffb020 → #ff6b35 → #ffd580` (`--cyan`,
+  `--pink`, `--amber`) — instead of the client-pasted pink/coral/yellow
+  reference values, to stay consistent with the site's gold/orange palette.
+  `prefers-reduced-motion` disables `enableWaves`.
+- **Real photo placed in the Hero.** `Hero.tsx` now renders a two-column
+  layout on desktop (stacked on mobile): the `AsciiText` "ADVITHIYA DUDDU"
+  greeting on one side, and the client's real photo —
+  `public/img/advithiya.png`, referenced at runtime as `/img/advithiya.png`
+  — framed in a rounded, bordered, gold-glow card on the other, plus the
+  location subtitle and the "View experience"/"Get in touch" CTAs kept
+  underneath the ASCII/CTA column. Touch devices fall back to a static
+  gold gradient-text heading (no WebGL/canvas readback cost) via the
+  existing `useIsTouch` hook.
+- **Sitewide gold ripple background.** New `src/components/SiteBackground.tsx`
+  mounts a single `RippleDistortion` instance once at the `App.tsx` root,
+  in a `position: fixed; inset: 0; z-index: 0; pointer-events: none` layer
+  behind `<Home />` (wrapped in `position: relative; z-index: 10`), so the
+  gold ripple is visible sitewide, in the gaps around/behind every section,
+  not just within the old Hero-local mount (which has been removed — one
+  `ogl` WebGL context is used for the whole site rather than two). Removed
+  `bg-bg` from `Home.tsx`'s root wrapper and from `Hero.tsx`'s section so
+  the ripple shows through in the hero; other sections keep their existing
+  near-opaque backgrounds per-section as designed. `RippleDistortion.tsx`
+  was extended with `trigger` (`'hover' | 'click'`) and `quality`
+  (`'low' | 'medium' | 'high'`, scaling both the renderer DPR and the
+  Flowmap displacement RenderTarget size) props, and its pointer listeners
+  were moved from the container element to `window` so a
+  `pointer-events: none` mounting div still tracks the cursor everywhere on
+  the page. `SiteBackground` uses `src="/img/advithiya.png"` (the client's
+  real photo) as the ripple's source texture, `tint={[1.0, 0.69, 0.13]}`
+  (`#ffb020` gold), `grayscale`, `trigger="hover"`, `quality="low"`, and is
+  skipped entirely on touch devices and under `prefers-reduced-motion`.
+
 # Portfolio — Single-Page Consolidated Flow + Circuit City
 
 The site is now a single consolidated page at `/` (no more `/projects` or

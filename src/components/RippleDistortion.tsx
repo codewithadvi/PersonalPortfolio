@@ -22,6 +22,8 @@ type RippleDistortionProps = {
   tint?: [number, number, number];
   grayscale?: boolean;
   className?: string;
+  trigger?: 'hover' | 'click';
+  quality?: 'low' | 'medium' | 'high';
 };
 
 function generateAbstractTexture(): string {
@@ -114,11 +116,19 @@ const fragment = /* glsl */ `
   }
 `;
 
+const QUALITY_SCALE: Record<'low' | 'medium' | 'high', number> = {
+  low: 0.5,
+  medium: 0.75,
+  high: 1,
+};
+
 export default function RippleDistortion({
   src,
   tint = [1.0, 0.69, 0.13],
   grayscale = true,
   className = '',
+  trigger = 'hover',
+  quality = 'high',
 }: RippleDistortionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -128,8 +138,13 @@ export default function RippleDistortion({
 
     let raf = 0;
     let destroyed = false;
+    let active = trigger === 'hover';
 
-    const renderer = new Renderer({ dpr: Math.min(window.devicePixelRatio, 2), alpha: true });
+    const qualityScale = QUALITY_SCALE[quality] ?? 1;
+    const renderer = new Renderer({
+      dpr: Math.min(window.devicePixelRatio, 2) * qualityScale,
+      alpha: true,
+    });
     const gl = renderer.gl;
     container.appendChild(gl.canvas);
     gl.clearColor(0, 0, 0, 0);
@@ -138,7 +153,12 @@ export default function RippleDistortion({
     camera.position.z = 1;
     const scene = new Transform();
 
-    const flowmap = new Flowmap(gl, { falloff: 0.28, alpha: 0.35, dissipation: 0.94 });
+    const flowmap = new Flowmap(gl, {
+      falloff: 0.28,
+      alpha: 0.35,
+      dissipation: 0.94,
+      size: Math.round(128 * qualityScale),
+    });
 
     const image = new Image();
     image.crossOrigin = 'anonymous';
@@ -205,9 +225,24 @@ export default function RippleDistortion({
     }
 
     function onPointerMove(e: PointerEvent) {
+      if (!active) return;
       updateMouse(e.clientX, e.clientY);
     }
-    container.addEventListener('pointermove', onPointerMove);
+    function onPointerDown(e: PointerEvent) {
+      if (trigger === 'click') {
+        active = true;
+        updateMouse(e.clientX, e.clientY);
+      }
+    }
+    function onPointerUp() {
+      if (trigger === 'click') active = false;
+    }
+    // Listeners attach to `window`, not the container, so a
+    // `pointer-events: none` mounting div (used for the sitewide
+    // background layer) still tracks the cursor correctly.
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('pointerup', onPointerUp);
 
     function update() {
       if (destroyed) return;
@@ -232,13 +267,15 @@ export default function RippleDistortion({
       destroyed = true;
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
-      container.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('pointerup', onPointerUp);
       if (gl.canvas.parentElement === container) {
         container.removeChild(gl.canvas);
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [src, grayscale]);
+  }, [src, grayscale, trigger, quality]);
 
   return <div ref={containerRef} className={`ripple-distortion ${className}`} />;
 }

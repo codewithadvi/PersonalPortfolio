@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 import Hero from '../components/Hero';
-import AsciiHero from '../components/AsciiHero';
 import Terminal from '../components/Terminal';
 import Experience from '../components/Experience';
 import Work from '../components/Work';
@@ -14,9 +13,8 @@ export default function Home() {
   useSplitReveal(rootRef, '.split-reveal');
 
   return (
-    <div id="hero" ref={rootRef} className="relative w-full bg-bg">
+    <div id="hero" ref={rootRef} className="relative w-full">
       <Hero />
-      <AsciiHero />
       <Terminal />
       <Experience />
       <Work />
