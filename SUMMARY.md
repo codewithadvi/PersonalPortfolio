@@ -1,3 +1,69 @@
+## 2026-08-30 pass 5 — static gold ASCII text, "Hi, I'm Advithiya Duddu" greeting, sitewide LiquidEther fluid background
+
+- **ASCII text is now single fixed gold, no more color-cycling.**
+  `src/components/AsciiText.tsx`'s `AsciiFilter`/`CanvAscii.updateRotation()`
+  used to compute an angle from mouse position and apply a CSS
+  `hue-rotate(${deg}deg)` filter to the `<pre>` every frame — removed
+  entirely. The `<pre>` now renders purely in the single fixed gold defined
+  in `AsciiText.css` (`color: #ffb020; text-shadow: 0 0 18px rgba(255,176,32,0.35)`),
+  unchanged and un-filtered at all times.
+- **Rotation/wave toned way down, not removed.** Per "keep it so it doesn't
+  flip so it's hard to read but still reactive": `updateRotation()`'s
+  mouse-driven mesh tilt range cut from `±0.4` rad to `±0.05` rad and its
+  lerp speed slowed from `0.06` to `0.02`, so any tilt reads as a faint
+  parallax rather than a flip. The vertex shader's sine/cosine wave
+  displacement amplitudes were cut ~90% (`0.15 → 0.015`, `0.06 → 0.006`).
+  Net effect: the text reads as static/stable at a glance, with only a
+  barely-perceptible reactive shimmer/tilt remaining.
+- **Greeting text updated.** `CanvasTxt` (in `AsciiText.tsx`) now supports
+  multi-line input via literal `"\n"` in the `text` prop (splits into lines,
+  sizes the canvas to the widest line × line count, centers each line).
+  `Hero.tsx` now passes `"HI, I'M\nADVITHIYA DUDDU"` (two lines) to
+  `AsciiText`, and the touch-device fallback `<h1>` was updated to
+  "Hi, I'm / Advithiya Duddu" to match. The ASCII container height was
+  increased (`180px/220px/260px → 220px/260px/300px` across breakpoints) to
+  fit the extra line without cropping, using the existing
+  `fitPlaneToView()` contain-fit logic unchanged (it already re-derives
+  plane size from the canvas's actual text aspect ratio, so it adapted to
+  the new two-line aspect without further changes).
+- **New `src/components/LiquidEther.tsx` + `.css`** — a faithful TypeScript
+  port of the client-pasted real WebGL fluid-simulation background (built
+  directly on `three`, which was already a direct `package.json`
+  dependency). Ported pipeline: `Common` (renderer/clock/sizing),
+  `MouseClass` (pointer tracking, listeners on
+  `container.ownerDocument.defaultView`, i.e. effectively `window` — not
+  the container element), `AutoDriver` (idle auto-animation with
+  ramp/resume timing), and the shader pass chain — Advection (with BFECC),
+  External Force (mouse impulse), Viscous diffusion, Divergence, Poisson
+  pressure solve, Pressure-gradient subtraction — composited through an
+  `Output` pass that samples a `THREE.DataTexture` color-ramp palette built
+  from a `colors` array. Recolored from the client's pasted purple/pink
+  example (`#5227FF`/`#FF9FFC`/`#B497CF`) to the site's actual gold tokens:
+  `['#ffb020', '#ff6b35', '#ffd580']` (`--cyan`/`--pink`/`--amber` from
+  `src/index.css` and `tailwind.config.js`). Gated by `IntersectionObserver`
+  (pauses when off-screen) and `ResizeObserver` (resizes FBOs on container
+  resize), with full dispose-on-unmount cleanup.
+- **`SiteBackground.tsx` now mounts `LiquidEther` instead of
+  `RippleDistortion`** at the same fixed, full-viewport, `z-0`,
+  `pointer-events: none` App-root mount point as before —
+  `pointer-events: none` remains safe because `MouseClass.init()`'s
+  listeners are window-scoped, confirmed by reading the ported code, so
+  page content above the background stays fully clickable/scrollable.
+  Touch devices and `prefers-reduced-motion` users skip the WebGL mount
+  entirely and get a simple static two-blob CSS radial-gradient instead
+  (this is a heavier, continuously-running simulation than the previous
+  ripple effect, so these guards matter more here). `RippleDistortion.tsx`/
+  `.css` are left in the repo, now unused, in case a lighter effect is
+  wanted again later.
+- **Perf tuning for a sitewide continuous instance:** `resolution: 0.4`,
+  `iterationsViscous: 20`, `iterationsPoisson: 20` (down from the
+  reference's heavier `32`), `mouseForce: 14`, `cursorSize: 90`,
+  `isViscous: true` (kept for the ink-like trail look), `autoDemo: true`
+  with a gentle `autoSpeed: 0.35` / `autoIntensity: 1.6` so the background
+  has ambient life even without cursor movement.
+- Verified with `npm run build` (`tsc -b && vite build`) — clean TypeScript
+  compile, production bundle built successfully.
+
 ## 2026-08-30 pass 4 — real Three.js ASCII hero, client photo, sitewide gold ripple background
 
 - **Hero IS the ASCII art now.** Deleted `src/components/AsciiHero.tsx` (the

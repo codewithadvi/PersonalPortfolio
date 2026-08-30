@@ -22,17 +22,17 @@ export default function Hero() {
           {isTouch ? (
             <div className="text-center lg:text-left">
               <h1 className="bg-gradient-to-r from-cyan via-pink to-amber bg-clip-text font-mono text-4xl font-bold uppercase tracking-tight text-transparent sm:text-6xl">
-                Advithiya
+                Hi, I&apos;m
                 <br />
-                Duddu
+                Advithiya Duddu
               </h1>
             </div>
           ) : (
-            <div className="mb-6 h-[180px] w-full sm:h-[220px] lg:mb-8 lg:h-[260px]">
+            <div className="mb-6 h-[220px] w-full sm:h-[260px] lg:mb-8 lg:h-[300px]">
               <AsciiText
-                text="ADVITHIYA DUDDU"
+                text={"HI, I'M\nADVITHIYA DUDDU"}
                 asciiFontSize={4}
-                textFontSize={140}
+                textFontSize={120}
                 textColor="#fdf9f3"
                 planeBaseHeight={7}
                 enableWaves

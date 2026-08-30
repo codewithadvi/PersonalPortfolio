@@ -38,11 +38,20 @@ class CanvasTxt {
     this.context = this.canvas.getContext('2d')!;
   }
 
+  // Supports multi-line text via literal "\n" in the source string (e.g.
+  // "HI, I'M\nADVITHIYA DUDDU") so the longer greeting can wrap onto two
+  // lines instead of overflowing/shrinking a single-line render.
+  get lines() {
+    return this.text.split('\n');
+  }
+
   resize() {
     this.context.font = this.font;
-    const metrics = this.context.measureText(this.text);
-    const textWidth = Math.ceil(metrics.width) + 40;
-    const textHeight = this.fontSize * 1.4;
+    const lines = this.lines;
+    const widest = Math.max(...lines.map((l) => this.context.measureText(l).width));
+    const textWidth = Math.ceil(widest) + 40;
+    const lineHeight = this.fontSize * 1.15;
+    const textHeight = lineHeight * lines.length + this.fontSize * 0.3;
     this.canvas.width = textWidth;
     this.canvas.height = textHeight;
     this.width = textWidth;
@@ -55,7 +64,12 @@ class CanvasTxt {
     this.context.fillStyle = this.color;
     this.context.textBaseline = 'middle';
     this.context.textAlign = 'center';
-    this.context.fillText(this.text, this.canvas.width / 2, this.canvas.height / 2);
+    const lines = this.lines;
+    const lineHeight = this.fontSize * 1.15;
+    const startY = this.canvas.height / 2 - (lineHeight * (lines.length - 1)) / 2;
+    lines.forEach((line, i) => {
+      this.context.fillText(line, this.canvas.width / 2, startY + i * lineHeight);
+    });
   }
 
   get texture() {
@@ -75,12 +89,12 @@ const vertexShader = /* glsl */ `
     vec3 pos = position;
 
     if (uEnableWaves) {
-      // Amplitudes are scaled down (was 0.5 / 0.15 in local units) so the
-      // wave distortion stays inside the margin fitPlaneToView() reserves
-      // around the text plane instead of periodically pushing the leftmost
-      // glyphs past the camera frustum edge.
-      pos.x = pos.x + (sin(vUv.y * 10.0 + time) * 0.15);
-      pos.y = pos.y + (cos(vUv.x * 10.0 + time) * 0.06);
+      // Client feedback: the text was "hard to read" because it kept
+      // visibly flexing/rippling. Amplitudes cut ~90% further (from 0.15 /
+      // 0.06) so this reads as a faint, barely-perceptible reactive shimmer
+      // rather than a legibility-breaking wave.
+      pos.x = pos.x + (sin(vUv.y * 10.0 + time) * 0.015);
+      pos.y = pos.y + (cos(vUv.x * 10.0 + time) * 0.006);
     }
 
     vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
@@ -338,15 +352,17 @@ class CanvAscii {
 
   updateRotation() {
     const material = this.mesh.material as THREE.ShaderMaterial;
-    const x = this.mouse.y * 0.4;
-    const y = this.mouse.x * 0.4;
-    this.mesh.rotation.x += (x - this.mesh.rotation.x) * 0.06;
-    this.mesh.rotation.y += (y - this.mesh.rotation.y) * 0.06;
+    // Client feedback: dramatic mouse-driven rotation made the text flip and
+    // become hard to read, and a continuous hue-rotate filter kept cycling
+    // its color. Both are toned way down / removed: rotation range cut from
+    // +/-0.4 rad to a subtle +/-0.05 rad tilt, lerped much more slowly so it
+    // never reads as a "flip" — just a faint reactive parallax. The color is
+    // now a single fixed gold (see AsciiText.css) with no runtime filter.
+    const x = this.mouse.y * 0.05;
+    const y = this.mouse.x * 0.05;
+    this.mesh.rotation.x += (x - this.mesh.rotation.x) * 0.02;
+    this.mesh.rotation.y += (y - this.mesh.rotation.y) * 0.02;
     material.uniforms.uTime.value = this.time;
-
-    const angle = Math.atan2(this.mouse.y, this.mouse.x);
-    const deg = (angle * 180) / Math.PI;
-    this.filter.pre.style.filter = `hue-rotate(${deg}deg)`;
   }
 
   animate() {
