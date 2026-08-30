@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { SceneHome } from '../three/SceneHome.js';
 import { profile, experience, skills, blogPosts } from '../data/resume';
 import HoloPanel from './HoloPanel';
+import EvervaultCard from './EvervaultCard';
 
 const SECTIONS = [
   { id: 'home', label: 'Home' },
@@ -143,27 +144,29 @@ export default function Writings() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.5, delay: i * 0.06 }}
-              className="cursor-hover group flex flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cyan/40 hover:shadow-[0_0_30px_rgba(0,240,255,0.12)]"
+              className="cursor-hover group flex flex-col rounded-2xl border border-white/10 bg-white/[0.02] transition-all duration-300 hover:-translate-y-1 hover:border-cyan/40 hover:shadow-[0_0_30px_rgba(0,240,255,0.12)]"
             >
-              <div className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-dim/70">
-                {post.date}
-              </div>
-              <h4 className="mb-2 font-display text-lg font-semibold text-ink group-hover:text-cyan">
-                {post.title}
-              </h4>
-              <p className="mb-4 text-sm leading-relaxed text-dim">{post.description}</p>
-              {post.tags.length > 0 && (
-                <div className="mt-auto flex flex-wrap gap-2">
-                  {post.tags.map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-dim"
-                    >
-                      {t}
-                    </span>
-                  ))}
+              <EvervaultCard className="flex flex-1 flex-col rounded-2xl p-6" radius={180}>
+                <div className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-dim/70">
+                  {post.date}
                 </div>
-              )}
+                <h4 className="mb-2 font-display text-lg font-semibold text-ink group-hover:text-cyan">
+                  {post.title}
+                </h4>
+                <p className="mb-4 text-sm leading-relaxed text-dim">{post.description}</p>
+                {post.tags.length > 0 && (
+                  <div className="mt-auto flex flex-wrap gap-2">
+                    {post.tags.map((t) => (
+                      <span
+                        key={t}
+                        className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-dim"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </EvervaultCard>
             </motion.a>
           ))}
         </div>

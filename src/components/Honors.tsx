@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { honors } from '../data/resume';
+import EvervaultCard from './EvervaultCard';
 
 /**
  * Honors & Awards grid + a compact "Research Interests" block folded in
@@ -29,13 +30,15 @@ export default function Honors() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.5, delay: i * 0.08 }}
-            className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cyan/40 hover:shadow-[0_0_30px_rgba(0,240,255,0.12)]"
+            className="rounded-2xl border border-white/10 bg-white/[0.02] transition-all duration-300 hover:-translate-y-1 hover:border-cyan/40 hover:shadow-[0_0_30px_rgba(0,240,255,0.12)]"
           >
-            <div className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-pink/80">
-              {h.date}
-            </div>
-            <h3 className="mb-2 font-display text-lg font-semibold text-ink">{h.title}</h3>
-            <p className="text-sm leading-relaxed text-dim">{h.event}</p>
+            <EvervaultCard className="rounded-2xl p-6" radius={160}>
+              <div className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-pink/80">
+                {h.date}
+              </div>
+              <h3 className="mb-2 font-display text-lg font-semibold text-ink">{h.title}</h3>
+              <p className="text-sm leading-relaxed text-dim">{h.event}</p>
+            </EvervaultCard>
           </motion.div>
         ))}
       </div>

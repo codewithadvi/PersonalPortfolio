@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import Hero from '../components/Hero';
+import Terminal from '../components/Terminal';
 import Experience from '../components/Experience';
 import Work from '../components/Work';
 import Honors from '../components/Honors';
@@ -14,6 +15,7 @@ export default function Home() {
   return (
     <div id="hero" ref={rootRef} className="relative w-full bg-bg">
       <Hero />
+      <Terminal />
       <Experience />
       <Work />
       <Honors />

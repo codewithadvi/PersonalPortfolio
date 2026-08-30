@@ -6,6 +6,60 @@ framer-motion**, with the original vanilla-Three.js "Neural Circuit Board
 City" scene kept intact in a bounded section, its 5 nav nodes now
 smooth-scrolling to in-page sections instead of routing to deleted pages.
 
+## 2026-08-30 pass 2 — interactive terminal, expandable projects, Evervault decrypt cards, cooler cursor
+
+- **Added `src/components/Terminal.tsx`**, a genuinely interactive CLI
+  "About Me" section placed between Hero and Experience
+  (`src/pages/Home.tsx`, section id `#terminal`). On mount it auto-types a
+  welcome banner and two demo commands (`about`, `help`) using a
+  configurable `typingSpeed` (18ms/char) and `delayBetweenCommands` (500ms),
+  then hands control to the visitor. Supports real commands backed entirely
+  by `src/data/resume.ts`: `help`, `about`, `experience`, `projects`,
+  `research`, `publications` (all 6 papers with DOI links as text),
+  `honors`, `blog` (all 6 real Medium posts + URLs), `skills`, `contact`,
+  and `clear`. Has a text input with a blinking block cursor, up/down-arrow
+  command history, and unknown-command feedback. Does not touch or replace
+  the existing Konami-code ASCII terminal easter egg
+  (`src/three/ASCIITerminal.js`) inside the circuit-city scene — that stays
+  as-is.
+- **Rebuilt the 3 featured project cards in `src/components/Work.tsx`**
+  into a Spotify-style expandable list: each project is a row (gradient
+  swatch "thumbnail" using the site's cyan/purple/pink accent palette, since
+  no real project image assets exist, title, tagline, and a circular "Play"
+  pill). Clicking a row triggers a framer-motion `layoutId` shared-layout
+  expansion into a centered modal (backdrop, larger gradient header,
+  full problem/approach/pipeline/outcome text and tech-stack chips pulled
+  from `resume.ts`, scrollable body). Closes on ESC, on backdrop click via
+  a new reusable `useOutsideClick` hook
+  (`src/hooks/useOutsideClick.ts` — ref + mousedown/touchstart listener), or
+  the mobile-visible ✕ button. The 14 GitHub repo cards keep their existing
+  horizontal-scroll-carousel format unchanged, now under a "More on GitHub"
+  sub-heading below the expandable list.
+- **Added `src/components/EvervaultCard.tsx`**, a reusable hover-decrypt
+  card: `onMouseMove` position is tracked with framer-motion's
+  `useMotionValue`, driving a `radial-gradient` CSS mask
+  (`mask-image`/`-webkit-mask-image`) that reveals a field of randomly
+  scrambled monospace characters (re-randomized on a 70ms interval while
+  hovering) localized to the cursor; the rest of the card stays plain. Four
+  small "+" corner marks decorate each card. Applied to (a) the 3 Honors &
+  Awards cards (`src/components/Honors.tsx`) and (b) the 6 Medium blog-post
+  cards in the Writings section (`src/components/Writings.tsx`) — chosen as
+  the two highest-impact, lowest-clutter placements rather than applying it
+  site-wide.
+- **Upgraded `src/components/CustomCursor.tsx`**: hover-state changes on
+  the ring now run a short decrypt/glitch flicker (6 ticks of a random
+  glyph from a small character set, cycling every 40ms) that settles into a
+  "→" glyph rendered inside the ring while hovering an interactive element,
+  then fades out on 500ms delay — replacing the previous plain scale tween
+  with an Evervault-flavored reveal. Still hidden entirely on touch devices
+  via the existing `useIsTouch` gate in `src/App.tsx`.
+- New CSS added to `src/index.css`: `.evervault-card*` (mask/chars/corner
+  marks), `.terminal-*` (window chrome, scrollable body, blinking input
+  cursor), `.play-pill` / `.project-modal*` (expandable project rows +
+  modal), and `.cursor-glyph` (decrypt flicker glyph inside the cursor
+  ring). No new npm dependencies were needed — everything uses the
+  already-installed `framer-motion` plus plain CSS/React state.
+
 ## 2026-08-30 consolidation pass
 
 - **Removed** the `projects`/`research` nav tabs (`src/components/Nav.tsx`),
