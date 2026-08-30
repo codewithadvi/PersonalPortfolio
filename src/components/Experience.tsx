@@ -41,7 +41,7 @@ export default function Experience() {
   const opacityTransform = useTransform(scrollYProgress, [0, 0.1], [0, 1]);
 
   return (
-    <section id="experience" className="relative bg-bg px-6 py-24 sm:px-12 lg:px-24">
+    <section id="experience" className="relative bg-bg/40 px-6 py-24 sm:px-12 lg:px-24">
       <h2 className="split-reveal mb-16 font-display text-3xl font-semibold text-ink sm:text-4xl">
         Experience
       </h2>

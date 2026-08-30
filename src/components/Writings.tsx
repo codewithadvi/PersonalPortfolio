@@ -138,7 +138,7 @@ export default function Writings() {
   };
 
   return (
-    <section id="writings" className="relative bg-bg px-6 py-24 sm:px-12 lg:px-24">
+    <section id="writings" className="relative bg-bg/40 px-6 py-24 sm:px-12 lg:px-24">
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -153,7 +153,7 @@ export default function Writings() {
         </p>
       </motion.div>
 
-      <div className="relative mx-auto h-[85vh] min-h-[560px] max-h-[880px] w-full max-w-6xl overflow-hidden rounded-2xl border border-white/10 bg-black/40">
+      <div className="relative mx-auto h-[85vh] min-h-[560px] max-h-[880px] w-full max-w-6xl overflow-hidden rounded-2xl border border-white/10 bg-black/25">
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
         <div ref={labelRef} className="pointer-events-none absolute inset-0 z-[5]" />
 

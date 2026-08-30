@@ -226,7 +226,7 @@ export default function Work() {
   };
 
   return (
-    <section id="work" className="relative overflow-hidden bg-bg px-6 py-24 sm:px-12 lg:px-24">
+    <section id="work" className="relative overflow-hidden bg-bg/35 px-6 py-24 sm:px-12 lg:px-24">
       <div className="mx-auto max-w-6xl">
         <div className="mb-4 flex items-end justify-between gap-6">
           <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl">
