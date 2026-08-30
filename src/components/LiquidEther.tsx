@@ -503,7 +503,7 @@ class Simulation {
       {
         force: { value: new THREE.Vector2(0, 0) },
         center: { value: new THREE.Vector2(0, 0) },
-        scale: { value: new THREE.Vector2(opts.cursorSize / this.fboW, opts.cursorSize / this.fboH) },
+        scale: { value: new THREE.Vector2(opts.cursorSize, opts.cursorSize) },
         px: { value: px },
       },
       externalForce_vert,
@@ -553,10 +553,9 @@ class Simulation {
     [this.advectionPass, this.viscousPass, this.divergencePass, this.poissonPass, this.pressurePass].forEach(
       (p) => (p.material.uniforms.px.value = px)
     );
-    this.externalForcePass.material.uniforms.scale.value.set(
-      this.opts.cursorSize / this.fboW,
-      this.opts.cursorSize / this.fboH
-    );
+    // cursorSize is a fixed pixel radius; the vertex shader converts it to
+    // clip space via `px` (1/fboSize), which is already updated above, so
+    // `scale` itself does not depend on fbo dimensions and needs no resize.
   }
 
   update() {
