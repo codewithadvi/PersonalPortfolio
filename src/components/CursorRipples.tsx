@@ -8,18 +8,51 @@ import * as THREE from 'three';
  * Replaces the earlier hand-rolled WebGL fluid-simulation attempts
  * (RippleDistortion / LiquidEther) — both of which kept washing out or
  * rendering invisibly — with a much simpler, guaranteed-visible approach:
- * a small reusable pool of flat ring meshes that spawn at the cursor's
- * position and animate scale-up + fade-out over ~0.8s, additively blended
- * in the site's gold/amber accent colors at high intensity. A few ambient
- * ripples auto-spawn at random positions every few seconds so the
- * background has life even when the cursor is idle.
+ * a small reusable pool of soft glow sprites that spawn at the cursor's
+ * position and animate scale-up + fade-out over ~1.4s, additively blended
+ * in the site's gold/amber accent colors at low intensity so they read as
+ * a diffuse luminous bloom rather than a hard-edged ring. A handful of
+ * ambient ripples auto-spawn at random positions every several seconds so
+ * the background has a little life even when the cursor is idle.
  */
 
-const POOL_SIZE = 28;
-const RIPPLE_LIFETIME = 0.85; // seconds
-const MOVE_SPAWN_INTERVAL = 45; // ms between spawns while the pointer moves
-const IDLE_SPAWN_INTERVAL = 2200; // ms between ambient auto-spawned ripples
+const POOL_SIZE = 14;
+const RIPPLE_LIFETIME = 1.4; // seconds
+const MOVE_SPAWN_INTERVAL = 150; // ms between spawns while the pointer moves
+const IDLE_SPAWN_INTERVAL = 5000; // ms between ambient auto-spawned ripples
 const COLORS = ['#ffb020', '#ff6b35', '#ffd580'];
+
+/**
+ * Bakes a soft ring-shaped glow into a canvas texture: a radial-gradient
+ * alpha falloff with blurred inner and outer edges (no hard stroke), so a
+ * single flat sprite reads as an ethereal glow instead of a crisp outline.
+ */
+function makeGlowTexture(): THREE.Texture {
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d')!;
+  const cx = size / 2;
+  const cy = size / 2;
+  const r = size / 2;
+
+  const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+  // Soft ring: transparent center, gentle rise to a diffuse mid-band, long
+  // blurred falloff to the edge — no sharp alpha steps anywhere.
+  gradient.addColorStop(0, 'rgba(255,255,255,0)');
+  gradient.addColorStop(0.35, 'rgba(255,255,255,0)');
+  gradient.addColorStop(0.55, 'rgba(255,255,255,0.55)');
+  gradient.addColorStop(0.7, 'rgba(255,255,255,0.35)');
+  gradient.addColorStop(1, 'rgba(255,255,255,0)');
+
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, size, size);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.needsUpdate = true;
+  return texture;
+}
 
 type RippleSlot = {
   mesh: THREE.Mesh;
@@ -36,7 +69,8 @@ function RipplePool() {
   const lastIdleSpawn = useRef(0);
   const clock = useRef(0);
 
-  const geometry = useMemo(() => new THREE.RingGeometry(0.4, 0.55, 48), []);
+  const geometry = useMemo(() => new THREE.PlaneGeometry(1, 1), []);
+  const glowTexture = useMemo(() => makeGlowTexture(), []);
 
   useEffect(() => {
     const handleMove = (e: PointerEvent) => {
@@ -63,8 +97,8 @@ function RipplePool() {
     const worldX = ndcX * (window.innerWidth / 100 / 2);
     const worldY = ndcY * (window.innerHeight / 100 / 2);
     slot.mesh.position.set(worldX, worldY, 0);
-    slot.mesh.scale.setScalar(0.2);
-    (slot.mesh.material as THREE.MeshBasicMaterial).opacity = 0.95;
+    slot.mesh.scale.setScalar(0.35);
+    (slot.mesh.material as THREE.MeshBasicMaterial).opacity = 0.42;
     (slot.mesh.material as THREE.MeshBasicMaterial).color = new THREE.Color(
       COLORS[Math.floor(Math.random() * COLORS.length)]
     );
@@ -79,7 +113,7 @@ function RipplePool() {
     // Ambient idle ripples
     const now = performance.now();
     if (now - lastIdleSpawn.current > IDLE_SPAWN_INTERVAL) {
-      lastIdleSpawn.current = now + Math.random() * 1200;
+      lastIdleSpawn.current = now + Math.random() * 2500;
       const rx = (Math.random() * 2 - 1) * 0.85;
       const ry = (Math.random() * 2 - 1) * 0.85;
       spawnAt(rx, ry);
@@ -95,10 +129,13 @@ function RipplePool() {
         continue;
       }
       const eased = 1 - Math.pow(1 - t, 2);
-      const scale = 0.2 + eased * 14;
+      const scale = 0.35 + eased * 10;
       slot.mesh.scale.setScalar(scale);
       const mat = slot.mesh.material as THREE.MeshBasicMaterial;
-      mat.opacity = (1 - t) * 0.9;
+      // Gentle dissolve: fades in briefly, holds softly, then eases out —
+      // avoids the "pop in, pop out" feel of a straight linear fade.
+      const fade = t < 0.12 ? t / 0.12 : 1 - Math.pow((t - 0.12) / 0.88, 1.4);
+      mat.opacity = Math.max(0, fade) * 0.42;
     }
   });
 
@@ -116,6 +153,7 @@ function RipplePool() {
           }}
         >
           <meshBasicMaterial
+            map={glowTexture}
             color={COLORS[0]}
             transparent
             opacity={0}
