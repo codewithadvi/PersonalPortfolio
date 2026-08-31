@@ -31,7 +31,7 @@ export default function Hero() {
             <div className="mb-6 h-[220px] w-full sm:h-[260px] lg:mb-8 lg:h-[300px]">
               <AsciiText
                 text={"HI, I'M\nADVITHIYA DUDDU"}
-                asciiFontSize={4}
+                asciiFontSize={3}
                 textFontSize={120}
                 textColor="#fdf9f3"
                 planeBaseHeight={7}

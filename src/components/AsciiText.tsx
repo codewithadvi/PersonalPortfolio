@@ -358,8 +358,9 @@ class CanvAscii {
     // +/-0.4 rad to a subtle +/-0.05 rad tilt, lerped much more slowly so it
     // never reads as a "flip" — just a faint reactive parallax. The color is
     // now a single fixed gold (see AsciiText.css) with no runtime filter.
-    const x = this.mouse.y * 0.05;
-    const y = this.mouse.x * 0.05;
+    const clamp = (v: number) => Math.min(0.05, Math.max(-0.05, v));
+    const x = clamp(this.mouse.y * 0.05);
+    const y = clamp(this.mouse.x * 0.05);
     this.mesh.rotation.x += (x - this.mesh.rotation.x) * 0.02;
     this.mesh.rotation.y += (y - this.mesh.rotation.y) * 0.02;
     material.uniforms.uTime.value = this.time;
@@ -440,9 +441,18 @@ export default function AsciiText({
 
     function onPointerMove(e: PointerEvent) {
       if (!container || !instanceRef.current) return;
+      // Fresh rect every event (stays correct across scroll/resize/layout
+      // shifts). The listener is on `window` (so the tilt reacts even when
+      // the pointer is slightly outside the small container), which means
+      // clientX/Y can land far outside the container's bounds — without
+      // clamping, x/y swing to 5-10x the intended [-1, 1] range whenever the
+      // mouse is anywhere else on the page, and that huge target rotation
+      // slowly lerping in is what read as random/erratic "sideways" drift.
       const rect = container.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      const y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+      const rawX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const rawY = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+      const x = Math.min(1, Math.max(-1, rawX));
+      const y = Math.min(1, Math.max(-1, rawY));
       instanceRef.current.updateMouse(x, y);
     }
 
