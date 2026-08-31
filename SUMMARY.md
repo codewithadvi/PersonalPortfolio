@@ -1,3 +1,71 @@
+## 2026-08-31 pass 6 — replaced washed-out LiquidEther fluid sim with reliable gold cursor ripples; replaced "LOADING XX%" screen with a 3D wormhole intro
+
+Client feedback: the LiquidEther/RippleDistortion hand-rolled WebGL fluid
+sims kept washing out / rendering invisibly across multiple prior passes,
+and the plain "LOADING XX%" percentage screen was disliked outright in
+favor of "something that looks amazingly cool like a 3D wormhole." Per
+explicit client direction, both hand-rolled raw-WebGL/`ogl` approaches were
+abandoned rather than further hand-debugged, in favor of the already-proven
+`@react-three/fiber` rendering path used elsewhere in this codebase.
+
+- **New `src/components/CursorRipples.tsx`** — sitewide cursor-reactive
+  background, mounted via `SiteBackground.tsx` in place of `LiquidEther`.
+  Renders a full-viewport `@react-three/fiber` orthographic `<Canvas>` with
+  a reusable pool of 28 flat `RingGeometry` meshes ("ripple pool"). A
+  `window`-level `pointermove` listener (so `pointer-events: none` on the
+  mounting wrapper doesn't break tracking, same pattern as before) converts
+  cursor position to NDC and, throttled to ~45ms, claims the next pool slot
+  round-robin and repositions/resets it to spawn an expanding ring at the
+  cursor. Each active ring's `useFrame` loop eases its scale from 0.2 → ~14
+  and fades its opacity from 0.9 → 0 over ~0.85s (randomized ±). Rings use
+  `THREE.AdditiveBlending` and cycle through the site's actual gold/amber
+  tokens (`#ffb020` / `#ff6b35` / `#ffd580`, matching `--cyan`/`--pink`/
+  `--amber` in `src/index.css`) at high opacity — deliberately erring toward
+  "clearly visible" per the client's repeated washed-out complaints, not
+  subtle. A few ambient ripples auto-spawn at random screen positions every
+  ~2.2-3.4s so the background has motion even when the cursor is idle. This
+  simple mesh-pool approach (vs. a per-particle field or another fluid
+  simulation) was chosen specifically for robustness/guaranteed visibility
+  after two prior fluid-sim attempts failed.
+- **`SiteBackground.tsx` now mounts `CursorRipples`** instead of
+  `LiquidEther`, at the same fixed/full-viewport/`z-0`/`pointer-events:none`
+  App-root mount point, still gated off (falling back to a static gradient)
+  for touch devices and `prefers-reduced-motion`, per the existing
+  `useIsTouch` pattern.
+- **Removed dead files**: `LiquidEther.tsx`/`.css` and
+  `RippleDistortion.tsx`/`.css` deleted outright (confirmed unreferenced
+  anywhere else in `src/`) rather than left as unused dead code, since both
+  were fully superseded and not worth preserving for future debugging.
+- **Section background transparency verified unchanged**: `Terminal.tsx`,
+  `Experience.tsx`, `Work.tsx`, `Writings.tsx`, `Honors.tsx`, `Footer.tsx`
+  all still use their translucent `bg-bg/NN` classes (`/45`, `/40`, `/35`,
+  `/40`, `/40`, `/45` respectively) from the prior pass — confirmed via
+  grep, nothing had reverted — so the new ripple background reads through
+  every section, not just the Hero.
+- **New `src/components/WormholeIntro.tsx`** replaces
+  `src/components/Loading.tsx` (deleted; no longer referenced anywhere) as
+  the app's intro screen, swapped into `src/App.tsx` in the same
+  `isLoading` gate (`{isLoading && <WormholeIntro onDone={...} />}`) that
+  previously rendered `<Loading onDone={...} />`, preserving the same
+  mount/reveal mechanism for the rest of the app. Built as a `@react-three/
+  fiber` scene: ~26 gold/amber `TorusGeometry` rings spaced along -Z,
+  additively blended and slowly counter-rotating as a group, recycled
+  forward past the camera each frame (classic infinite-tunnel loop) plus a
+  700-point additive starfield that streaks radially outward and forward
+  from center for a "warp speed" layer; the camera itself creeps forward in
+  Z and rolls slightly for the sensation of flying into the tunnel. Runs
+  for ~2.2s, then `framer-motion`'s `AnimatePresence` crossfades/zooms the
+  whole overlay out (opacity → 0, scale → 1.4) to reveal the real page
+  underneath, calling `onDone()` after the exit transition completes.
+  Respects `prefers-reduced-motion`: skips the Canvas/3D animation entirely
+  and does a quick ~0.3-0.55s fade over a static radial-gradient fallback
+  instead. New CSS in `src/index.css` (`.wormhole-intro` and children)
+  replaces the old `.loading-screen`/`.loading-marquee`/`.loading-count`/
+  `.loading-bar` rules, which were removed as dead since `Loading.tsx` no
+  longer exists.
+- **Verified with a real build**: `npm run build` (`tsc -b && vite build`)
+  passes clean with zero TypeScript errors after all of the above changes.
+
 ## 2026-08-30 pass 5 — static gold ASCII text, "Hi, I'm Advithiya Duddu" greeting, sitewide LiquidEther fluid background
 
 - **ASCII text is now single fixed gold, no more color-cycling.**

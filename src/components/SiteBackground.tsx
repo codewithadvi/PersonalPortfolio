@@ -1,24 +1,21 @@
-import LiquidEther from './LiquidEther';
+import CursorRipples from './CursorRipples';
 import { useIsTouch } from '../hooks/useIsTouch';
 
 /**
- * Persistent, sitewide gold LiquidEther WebGL fluid-simulation background.
- * Mounted once at the App root, fixed behind all page content. Replaces the
- * earlier RippleDistortion (ripple-on-static-texture) approach per client
- * request for a real, continuously-reactive fluid effect that follows the
- * cursor everywhere on the page.
+ * Persistent, sitewide cursor-reactive ripple background.
  *
- * `pointer-events: none` on the mounting div is safe: LiquidEther's
- * `MouseClass.init()` attaches its move/touch listeners to the container's
- * `ownerDocument.defaultView` (effectively `window`), not the container
- * element itself, so the container never needs to receive pointer events
- * for the simulation to track the cursor — and page content above it stays
- * fully clickable/scrollable.
+ * Replaces the earlier LiquidEther (raw WebGL Navier-Stokes fluid sim) and
+ * RippleDistortion (ogl-based) attempts, both of which kept washing out or
+ * rendering invisibly. This uses `@react-three/fiber` — the same, proven
+ * rendering path already used elsewhere in this codebase — driving a small
+ * pool of reusable ring meshes that expand and fade from the cursor
+ * position, in the site's gold/amber accent colors at high opacity so the
+ * effect reads clearly against the dark background.
  *
- * This is a genuinely heavier, continuously-running GPU simulation than the
- * previous ripple effect, so it's gated off entirely on touch devices and
- * for users who've requested reduced motion, falling back to a simple
- * static gradient in both cases instead of mounting the WebGL canvas.
+ * `pointer-events: none` on the mounting div is safe: CursorRipples tracks
+ * the pointer via a `window`-level `pointermove` listener, not anything on
+ * the canvas element itself, so page content above it stays fully
+ * clickable/scrollable.
  */
 export default function SiteBackground() {
   const isTouch = useIsTouch();
@@ -39,23 +36,8 @@ export default function SiteBackground() {
   }
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-0 opacity-70">
-      <LiquidEther
-        colors={['#ffb020', '#ff6b35', '#ffd580']}
-        mouseForce={14}
-        cursorSize={90}
-        isViscous
-        viscous={22}
-        iterationsViscous={20}
-        iterationsPoisson={20}
-        resolution={0.4}
-        autoDemo
-        autoSpeed={0.35}
-        autoIntensity={1.6}
-        takeoverDuration={0.25}
-        autoResumeDelay={3000}
-        autoRampDuration={1}
-      />
+    <div className="pointer-events-none fixed inset-0 z-0">
+      <CursorRipples />
     </div>
   );
 }
