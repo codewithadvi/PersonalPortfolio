@@ -235,6 +235,7 @@ export type BlogPost = {
   tags: string[];
   description: string;
   url: string;
+  image?: string;
 };
 
 export const blogPosts: BlogPost[] = [
@@ -245,6 +246,7 @@ export const blogPosts: BlogPost[] = [
     description:
       'Everything you need to know about LoRA, explained through a model that lost its mind learning wizardry.',
     url: 'https://medium.com/@learnwithadvi/how-to-train-your-drag-on-vram-a-low-rank-masterclass-0da4f9ba092c',
+    image: '/img/lora.webp',
   },
   {
     title: 'Latent Desires: A Deep Dive into the Soul of Autoencoders and VAEs',
@@ -252,13 +254,15 @@ export const blogPosts: BlogPost[] = [
     tags: ['ai', 'llm', 'deep-learning'],
     description: 'Latent space? More like Lament Space.',
     url: 'https://medium.com/@learnwithadvi/latent-desires-a-deep-dive-into-the-soul-of-autoencoders-and-vaes-a0f1feb1bfca',
+    image: '/img/VAES.webp',
   },
   {
     title: 'A Token of My Affliction: The Hidden Pain Behind Every LLM',
     date: 'Oct 18, 2025',
-    tags: [],
+    tags: ['llm', 'tokenization', 'nlp'],
     description: 'Sisyphus Had a Boulder, We Have a Tokenizer',
     url: 'https://medium.com/@learnwithadvi/a-token-of-my-affliction-the-hidden-pain-behind-every-llm-25cc43c480a1',
+    image: '/img/TOKENIZATION.webp',
   },
   {
     title: "Gemma-3n Deep Dive: The Compact Genius of Google's Next-Gen AI",
@@ -266,6 +270,7 @@ export const blogPosts: BlogPost[] = [
     tags: ['artificial-intelligence', 'large-language-models', 'google', 'gemma', 'machine-learning'],
     description: 'Gemma-3n Deconstructed: Speedy Attention, Smarter Residuals & Caching that Remembers',
     url: 'https://medium.com/@learnwithadvi/gemma-3n-deep-dive-the-compact-genius-of-googles-next-gen-ai-b4e8c02cecb2',
+    image: '/img/GEMMA3N.webp',
   },
   {
     title: 'Not Just a Postscript: Quantization Before, During, and Beyond',
@@ -274,6 +279,7 @@ export const blogPosts: BlogPost[] = [
     description:
       'The art of shrinking large models — the layers we quantize, the ones we protect, and the subtle rewiring that makes it all still tick',
     url: 'https://medium.com/@learnwithadvi/not-just-a-postscript-quantization-before-during-and-beyond-eb9238857c90',
+    image: '/img/quantizationpt2.webp',
   },
   {
     title: 'Quantization Demystified: Honey, I Shrunk the Model (And It Still Works)',
@@ -281,6 +287,7 @@ export const blogPosts: BlogPost[] = [
     tags: ['model-optimization', 'artificial-intelligence', 'quantization', 'large-language-models', 'machine-learning'],
     description: 'A beginner-friendly guide to making large language models run on small machines',
     url: 'https://medium.com/@learnwithadvi/quantization-demystified-honey-i-shrunk-the-model-and-it-still-works-59682f61191a',
+    image: '/img/quantizanpt1.webp',
   },
 ];
 

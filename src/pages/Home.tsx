@@ -3,8 +3,9 @@ import Hero from '../components/Hero';
 import Terminal from '../components/Terminal';
 import Experience from '../components/Experience';
 import Work from '../components/Work';
-import Honors from '../components/Honors';
 import Writings from '../components/Writings';
+import Honors from '../components/Honors';
+import Explore from '../components/Explore';
 import Footer from '../components/Footer';
 import { useSplitReveal } from '../hooks/useSplitReveal';
 
@@ -18,8 +19,9 @@ export default function Home() {
       <Terminal />
       <Experience />
       <Work />
-      <Honors />
       <Writings />
+      <Honors />
+      <Explore />
       <Footer />
     </div>
   );

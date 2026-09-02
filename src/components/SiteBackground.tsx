@@ -1,21 +1,9 @@
-import CursorRipples from './CursorRipples';
+import RippleDistortion from './RippleDistortion';
 import { useIsTouch } from '../hooks/useIsTouch';
 
 /**
- * Persistent, sitewide cursor-reactive ripple background.
- *
- * Replaces the earlier LiquidEther (raw WebGL Navier-Stokes fluid sim) and
- * RippleDistortion (ogl-based) attempts, both of which kept washing out or
- * rendering invisibly. This uses `@react-three/fiber` — the same, proven
- * rendering path already used elsewhere in this codebase — driving a small
- * pool of reusable ring meshes that expand and fade from the cursor
- * position, in the site's gold/amber accent colors at high opacity so the
- * effect reads clearly against the dark background.
- *
- * `pointer-events: none` on the mounting div is safe: CursorRipples tracks
- * the pointer via a `window`-level `pointermove` listener, not anything on
- * the canvas element itself, so page content above it stays fully
- * clickable/scrollable.
+ * Persistent, sitewide cursor-reactive WebGL RippleDistortion background.
+ * Uses golden amber/ochre glow colors without an overwhelming background image.
  */
 export default function SiteBackground() {
   const isTouch = useIsTouch();
@@ -36,8 +24,39 @@ export default function SiteBackground() {
   }
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-0">
-      <CursorRipples />
+    <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden opacity-50">
+      {/* Warm Golden / Ochre glow ambient radial highlights behind ripples */}
+      <div
+        className="absolute inset-0 z-0 opacity-60"
+        style={{
+          background:
+            'radial-gradient(circle at 25% 25%, rgba(255,176,32,0.15), transparent 50%), radial-gradient(circle at 75% 75%, rgba(232,89,12,0.12), transparent 50%), radial-gradient(circle at 50% 50%, rgba(255,213,128,0.08), transparent 65%)',
+        }}
+      />
+
+      <RippleDistortion
+        brushSize={160}
+        strength={0.22}
+        swirl={1.1}
+        rings={4}
+        grayscale={false}
+        spread={5}
+        fade={3}
+        spacing={14}
+        dispersion={0.04}
+        glint={0.5}
+        tint="#ffb020"
+        tintAmount={0.4}
+        highlightColor="#ffd580"
+        trigger="hover"
+        clickStrength={2.2}
+        quality="high"
+        enabled={true}
+        className="w-full h-full relative z-10"
+      />
     </div>
   );
 }
+
+
+
