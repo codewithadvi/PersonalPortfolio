@@ -147,9 +147,9 @@ export default function Work() {
     setActiveIndex(index);
     if (item.type === 'featured') {
       setOpenId(item.project.id);
-    } else if (item.repo.url) {
-      window.open(item.repo.url, '_blank');
     }
+    // Repo cards just select into the detail panel above — the panel's
+    // "View Code on GitHub" button is the explicit way to leave the page.
   };
 
   return (
@@ -381,8 +381,6 @@ export default function Work() {
                   const selected = items[idx];
                   if (selected && selected.type === 'featured') {
                     setOpenId(selected.project.id);
-                  } else if (selected && selected.type === 'repo' && selected.repo.url) {
-                    window.open(selected.repo.url, '_blank');
                   }
                 }}
               >
