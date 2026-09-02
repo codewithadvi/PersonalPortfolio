@@ -105,16 +105,121 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
   );
 }
 
+function RepoModal({ repo, onClose }: { repo: (typeof githubRepos)[number]; onClose: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useOutsideClick(ref, onClose);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [onClose]);
+
+  const name = repo.displayName ?? repo.name;
+
+  return (
+    <motion.div
+      className="project-modal-backdrop z-50"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+    >
+      <motion.div
+        ref={ref}
+        className="project-modal"
+        initial={{ opacity: 0, scale: 0.96 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.96 }}
+      >
+        <div
+          className="relative h-40 w-full sm:h-52"
+          style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02))' }}
+        >
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="cursor-hover absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm hover:bg-black/60 transition-colors"
+          >
+            ✕
+          </button>
+        </div>
+        <div className="p-6 sm:p-8">
+          <div className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-pink/80">
+            {repo.language || 'GitHub Repository'}
+          </div>
+          <h3 className="mb-4 font-display text-2xl font-semibold text-ink sm:text-3xl">{name}</h3>
+          <p className="mb-6 text-base leading-relaxed text-cyan/90">{repo.description}</p>
+
+          {repo.highlights.length > 0 && (
+            <div className="mb-6">
+              <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.15em] text-dim/70">Highlights</div>
+              <ul className="space-y-1.5 text-sm leading-relaxed text-dim">
+                {repo.highlights.map((h) => (
+                  <li key={h} className="flex gap-2">
+                    <span className="mt-1 text-cyan/70">&raquo;</span>
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div className="mb-6 flex flex-wrap gap-2">
+            {repo.tech.map((t) => (
+              <span
+                key={t}
+                className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-dim"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap gap-3">
+            <a
+              href={repo.url}
+              target="_blank"
+              rel="noreferrer"
+              className="cursor-hover flex items-center gap-2 rounded-full border border-cyan/50 bg-cyan/10 px-6 py-3 font-mono text-xs font-semibold text-cyan transition hover:bg-cyan/20"
+            >
+              View Code on GitHub ↗
+            </a>
+            {repo.demo && (
+              <a
+                href={repo.demo}
+                target="_blank"
+                rel="noreferrer"
+                className="cursor-hover flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan to-amber px-6 py-3 font-mono text-xs font-semibold text-bg transition hover:opacity-90"
+              >
+                Live Demo ↗
+              </a>
+            )}
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
 export default function Work() {
   const [openId, setOpenId] = useState<string | null>(null);
+  const [openRepoName, setOpenRepoName] = useState<string | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [viewMode, setViewMode] = useState<'grid' | 'deck'>('grid');
   const [filter, setFilter] = useState<'all' | 'featured' | 'repos'>('all');
-  
+
   const scrollRef = useRef<HTMLDivElement>(null);
   const cardSwapRef = useRef<CardSwapRef | null>(null);
 
   const openProject = projects.find((p) => p.id === openId) ?? null;
+  const openRepo = githubRepos.find((r) => r.name === openRepoName) ?? null;
 
   const allItems: CardKind[] = [
     ...projects.map((project) => ({ type: 'featured' as const, project })),
@@ -147,9 +252,9 @@ export default function Work() {
     setActiveIndex(index);
     if (item.type === 'featured') {
       setOpenId(item.project.id);
+    } else {
+      setOpenRepoName(item.repo.name);
     }
-    // Repo cards just select into the detail panel above — the panel's
-    // "View Code on GitHub" button is the explicit way to leave the page.
   };
 
   return (
@@ -381,6 +486,8 @@ export default function Work() {
                   const selected = items[idx];
                   if (selected && selected.type === 'featured') {
                     setOpenId(selected.project.id);
+                  } else if (selected && selected.type === 'repo') {
+                    setOpenRepoName(selected.repo.name);
                   }
                 }}
               >
@@ -484,6 +591,7 @@ export default function Work() {
 
       <AnimatePresence>
         {openProject && <ProjectModal project={openProject} onClose={() => setOpenId(null)} />}
+        {openRepo && <RepoModal repo={openRepo} onClose={() => setOpenRepoName(null)} />}
       </AnimatePresence>
     </section>
   );
