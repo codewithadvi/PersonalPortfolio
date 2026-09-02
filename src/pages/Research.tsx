@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { publications } from '../data/resume';
 import Footer from '../components/Footer';
+import ResearchViz3D from '../components/ResearchViz3D';
 
 const INTERESTS = [
   {
@@ -53,16 +54,17 @@ export default function Research() {
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-dim sm:text-base">
             Which feature a neuron tracks. Which circuit activates. What controls it, and
             whether I can change that on purpose. That's the question, not just whether the
-            output looks right.
-          </p>
-          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-dim sm:text-base">
-            Day job: ML Intern at ISRO, building transformer-based anomaly detection for
-            satellite ground-segment traffic (custom HTTP corpus, frozen-encoder classification
-            and clustering, an LLM-in-the-loop review pipeline for low-confidence requests).
-            That's the work that got me asking these questions in the first place. This is a new
-            direction for me, not an established specialty, and I'd rather say that plainly.
+            output looks right. It's a new direction for me, not an established specialty yet.
           </p>
         </motion.div>
+      </section>
+
+      <section className="relative bg-bg/40 px-6 pb-16 sm:px-12 lg:px-24">
+        <ResearchViz3D />
+        <p className="mx-auto mt-4 max-w-2xl text-center font-mono text-xs text-dim">
+          Not real model weights, a stand-in for how I think about attention, features, and
+          circuits. Drag to look around, switch the pattern below.
+        </p>
       </section>
 
       <section className="relative bg-bg/40 px-6 py-16 sm:px-12 lg:px-24">

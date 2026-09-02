@@ -64,7 +64,7 @@ Mechanistic interpretability, AI alignment, scalable oversight. In
 practice: what feature a neuron tracks, which circuit fires, what
 controls it.
 
-ML Intern at ISRO right now, building transformer-based anomaly
+Most recently an ML Intern at ISRO, building transformer-based anomaly
 detection for satellite ground-segment traffic. Run "publications" for
 the papers, or see /research for the full page.`;
     case 'publications':
