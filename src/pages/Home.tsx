@@ -3,6 +3,7 @@ import Hero from '../components/Hero';
 import Terminal from '../components/Terminal';
 import Experience from '../components/Experience';
 import Work from '../components/Work';
+import ResearchTeaser from '../components/ResearchTeaser';
 import Writings from '../components/Writings';
 import Honors from '../components/Honors';
 import Explore from '../components/Explore';
@@ -19,6 +20,7 @@ export default function Home() {
       <Terminal />
       <Experience />
       <Work />
+      <ResearchTeaser />
       <Writings />
       <Honors />
       <Explore />

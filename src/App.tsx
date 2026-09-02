@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Route, Routes } from 'react-router-dom';
 import CustomCursor from './components/CustomCursor';
 import GlobalFX from './components/GlobalFX';
 import Nav from './components/Nav';
@@ -7,6 +8,7 @@ import SocialRail from './components/SocialRail';
 import WormholeIntro from './components/WormholeIntro';
 import { useIsTouch } from './hooks/useIsTouch';
 import Home from './pages/Home';
+import Research from './pages/Research';
 
 export default function App() {
   const isTouch = useIsTouch();
@@ -21,7 +23,10 @@ export default function App() {
       <Nav />
       <SocialRail />
       <div className="relative z-10">
-        <Home />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/research" element={<Research />} />
+        </Routes>
       </div>
     </>
   );
