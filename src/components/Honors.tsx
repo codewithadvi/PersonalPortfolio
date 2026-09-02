@@ -38,6 +38,21 @@ export default function Honors() {
               </div>
               <h3 className="mb-2 font-display text-lg font-semibold text-ink">{h.title}</h3>
               <p className="text-sm leading-relaxed text-dim">{h.event}</p>
+              {h.scale && (
+                <p className="mt-3 border-t border-white/10 pt-3 text-xs leading-relaxed text-dim/70">
+                  {h.scale}
+                </p>
+              )}
+              {h.link && (
+                <a
+                  href={h.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="cursor-hover mt-3 inline-flex items-center gap-1 font-mono text-xs text-cyan transition hover:text-ink"
+                >
+                  Official portal ↗
+                </a>
+              )}
             </EvervaultCard>
           </motion.div>
         ))}

@@ -213,21 +213,45 @@ export const publications: Publication[] = [
   },
 ];
 
-export const honors = [
+export type Honor = {
+  title: string;
+  event: string;
+  date: string;
+  scale: string;
+  link?: string;
+};
+
+export const honors: Honor[] = [
   {
     title: 'Winner (1st Place)',
     event: 'Smart India Hackathon (SIH), ISRO Problem Statement',
     date: 'November 2025',
+    scale: "India's largest national-level hackathon, run by the Government of India — thousands of teams from colleges across the country compete each edition.",
+    link: 'https://sih.gov.in',
   },
   {
     title: 'Winner',
     event: 'Google Cloud Gen AI Exchange Hackathon',
     date: 'November 2025',
+    scale: 'A nationwide generative-AI hackathon run by Google Cloud, open to student and professional builders across India.',
   },
   {
     title: 'Winner',
     event: 'HackSky — first-ever hackathon in India organized by Kaspersky',
     date: 'July 2025',
+    scale: "Kaspersky's first cybersecurity-focused hackathon held in India, bringing together security-minded builders nationally.",
+  },
+  {
+    title: 'Runner-up',
+    event: 'HackAgentAIX — Agentic AI Hackathon, University of Essex',
+    date: '2025',
+    scale: 'An international agentic-AI hackathon organized by the University of Essex.',
+  },
+  {
+    title: 'Winner',
+    event: 'Hackverse — hosted by IBM, Celonis & 1M1B',
+    date: '2025',
+    scale: 'A hackathon backed by IBM, Celonis, and 1M1B (1 Million for 1 Billion).',
   },
 ];
 

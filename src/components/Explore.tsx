@@ -80,8 +80,7 @@ export default function Explore() {
       >
         <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl">Explore</h2>
         <p className="mt-3 max-w-2xl text-sm text-dim sm:text-base">
-          The circuit city &mdash; an interactive 3D scene wired to the rest of this page. Drag
-          to orbit, click a node to jump to a section, or find the oracle at the center.
+          Explore everything about me.
         </p>
       </motion.div>
 
