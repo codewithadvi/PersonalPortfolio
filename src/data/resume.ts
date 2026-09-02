@@ -319,7 +319,10 @@ export const blogPosts: BlogPost[] = [
 
 export type GithubRepo = {
   name: string;
-  description?: string;
+  displayName?: string;
+  description: string;
+  highlights: string[];
+  tech: string[];
   language: string;
   url: string;
   demo?: string;
@@ -329,91 +332,180 @@ export const githubRepos: GithubRepo[] = [
   {
     name: 'Ariadne',
     description:
-      'A production-grade knowledge system that turns your documents into a living semantic graph for AI-powered reasoning, synthesis, and traceable answers.',
+      'A personal knowledge operating system that turns raw sources into an evolving semantic graph with graph-grounded, source-traceable answers, instead of just search.',
+    highlights: [
+      'Ingests PDFs, URLs, and Markdown; extracts concepts and maps relationships automatically.',
+      'Tracks contradictions across sources and states explicitly when evidence is weak, instead of faking confidence.',
+    ],
+    tech: ['FastAPI', 'React', 'Vite', 'PostgreSQL', 'Redis', 'Celery', 'Docker'],
     language: 'Python',
     url: 'https://github.com/codewithadvi/Ariadne',
   },
   {
     name: 'Dialecta',
+    displayName: 'Dialectica',
     description:
-      'An AI platform that delivers daily thought-provoking blogs and challenges you with adaptive debates to sharpen your thinking.',
+      'A daily AI arena where curated essays meet an adaptive debate opponent, built to make people engage critically with ideas instead of passively scrolling them.',
+    highlights: [
+      'Blog Agent autonomously researches and writes essays across intellectual topics.',
+      'Debate Agent runs Socratic debates on the post\'s core argument, adapting difficulty as the conversation goes deeper.',
+    ],
+    tech: ['Python', 'Flask', 'Groq API', 'Gemini API'],
     language: 'Python',
     url: 'https://github.com/codewithadvi/Dialecta',
   },
   {
     name: 'Vantage',
+    description:
+      'A tool for spotting promising operators before they start a company, surfacing career-status changes among senior professionals at high-growth companies for early-stage investors.',
+    highlights: [
+      'Sources signal that existing tools miss: company-intelligence platforms track companies, not people\'s career trajectories.',
+      'Proof-of-concept stage, built on Streamlit + Supabase.',
+    ],
+    tech: ['Python', 'Streamlit', 'Supabase'],
     language: 'Python',
     url: 'https://github.com/codewithadvi/Vantage',
     demo: 'https://vantage.streamlit.app/',
   },
   {
     name: 'MNIST-Visualizer',
+    displayName: 'MNIST Visualizer',
     description:
-      'An interactive ML tool that makes neural networks transparent by visualizing how CNNs and DNNs interpret, reason, and fail on handwritten digits.',
+      'An interactive digit-recognition app that runs a CNN and DNN side by side and exposes their internals, so predictions are inspectable instead of mysterious.',
+    highlights: [
+      'Draw a digit and watch confidence distributions, feature maps, and Grad-CAM attributions update live.',
+      '98.73% CNN / 97.58% DNN test accuracy, plus noise-robustness visualization.',
+    ],
+    tech: ['Python', 'PyTorch', 'Flask'],
     language: 'HTML',
     url: 'https://github.com/codewithadvi/MNIST-Visualizer',
   },
   {
     name: 'LexiLearn',
+    displayName: 'LexiLearn AI',
     description:
-      'Flashcards with context. LexiLearn knows when you almost got it, hints without spoiling, and resurfaces cards right before you\'d forget.',
+      'A full-stack spaced-repetition flashcard app that checks answers for semantic correctness instead of exact string matching, and hints without spoiling.',
+    highlights: [
+      'SM-2-based spaced repetition scheduled via a priority queue (min-heap).',
+      'Groq/Llama 3 verifies answers semantically and generates on-demand hints; JWT auth keeps decks private.',
+    ],
+    tech: ['Python', 'FastAPI', 'React', 'Groq API'],
     language: 'JavaScript',
     url: 'https://github.com/codewithadvi/LexiLearn',
   },
   {
     name: 'Explainr',
     description:
-      'An AI-powered learning tool that forces understanding by making you explain concepts and exposing your knowledge gaps in real time.',
+      'The Feynman Technique powered by AI: a learning tool that forces you to explain a concept back and exposes exactly where your understanding breaks down.',
+    highlights: [
+      'MCP server with 17 tools, backed by Groq Llama 3 and Gemini 1.5.',
+      'Built with Next.js, TypeScript, and a Three.js interface.',
+    ],
+    tech: ['Next.js', 'TypeScript', 'React', 'Three.js', 'Tailwind', 'MCP'],
     language: 'TypeScript',
     url: 'https://github.com/codewithadvi/Explainr',
   },
   {
     name: 'MemoryPalace',
+    displayName: 'Memory Palace',
     description:
-      'An AI-powered tool that instantly transforms raw ideas, documents, or URLs into structured, interactive mind maps and flowcharts for deeper understanding and clarity.',
+      'Transforms any idea, document, or URL into a structured, interactive mind map or flowchart, instantly.',
+    highlights: [
+      'Turns unstructured input into a navigable visual structure in one step.',
+      'Built with React 19, TypeScript, Express, and Framer Motion.',
+    ],
+    tech: ['React', 'TypeScript', 'Vite', 'Express', 'Tailwind', 'Framer Motion'],
     language: 'TypeScript',
     url: 'https://github.com/codewithadvi/MemoryPalace',
     demo: 'https://memory-palace-47.vercel.app/',
   },
   {
     name: 'AeroSentry-Trusted-Aviation-Intelligence',
+    displayName: 'AeroSentry',
     description:
-      'From data to decision in seconds. AeroSentry delivers pilot-ready weather intelligence with automatic hazard detection and route optimization.',
+      'A two-system, trusted weather intelligence platform for aviation: an interactive 3D globe for pilots and synchronized ground-control intelligence, built to catch hazards endpoints-only checks miss.',
+    highlights: [
+      'Evaluates weather at multiple calculated checkpoints along a flight path, not just departure/arrival, via live METAR/TAF/SIGMET data.',
+      'Automatically detects thunderstorm zones intersecting the route and computes a safer reroute, backed by an AI chat assistant.',
+    ],
+    tech: ['Node.js', 'Express.js'],
     language: 'JavaScript',
     url: 'https://github.com/codewithadvi/AeroSentry-Trusted-Aviation-Intelligence',
   },
   {
     name: 'ResearchLens',
     description:
-      'AI-powered research assistant that automatically identifies research gaps in academic literature through multi-agent analysis.',
+      'An AI research assistant that automatically identifies gaps in academic literature through multi-agent analysis, cutting a 2-3 week literature review down to minutes.',
+    highlights: [
+      'A team of specialized agents search, analyze, and synthesize findings across papers.',
+      'Surfaces research opportunities a manual review might miss entirely.',
+    ],
+    tech: ['Python', 'Streamlit'],
     language: 'Python',
     url: 'https://github.com/codewithadvi/ResearchLens',
   },
   {
     name: 'IntelligentCustomerFeedbackAnalyzer-',
+    displayName: 'Intelligent Customer Feedback Analyzer',
+    description:
+      'Processes thousands of customer reviews for sentiment, recurring topics, and recommendations, in minutes instead of manual triage.',
+    highlights: [
+      'DistilBERT-based sentiment analysis paired with BERTopic topic modeling.',
+      'Built to turn feedback volume that would take a team days into an actionable read in one pass.',
+    ],
+    tech: ['Python', 'DistilBERT', 'BERTopic'],
     language: 'Jupyter Notebook',
     url: 'https://github.com/codewithadvi/IntelligentCustomerFeedbackAnalyzer-',
   },
   {
     name: 'StockAnalyzerMCP',
+    displayName: 'Stock Analyzer MCP',
     description:
-      'Enterprise MCP server connecting AI assistants to real-time financial markets with intelligent fallback mechanisms and production-grade reliability',
+      'A production-grade Model Context Protocol server that gives AI assistants real-time financial market data access with intelligent fallback and sub-second responses.',
+    highlights: [
+      'Bridges Groq and Claude to live Yahoo Finance data through the MCP standard.',
+      'Built around comprehensive error handling and async architecture, not a weekend script.',
+    ],
+    tech: ['Python', 'MCP', 'Yahoo Finance API'],
     language: 'Python',
     url: 'https://github.com/codewithadvi/StockAnalyzerMCP',
   },
   {
     name: 'Distracted-Driver-Detection',
+    description:
+      'A deep-learning comparison for classifying distracted-driving behavior into ten categories, evaluated for explainability, not just accuracy.',
+    highlights: [
+      'Custom CNN, a Hybrid CNN+ViT+BiLSTM, a plain ViT, and an ensemble of all three, benchmarked head to head.',
+      'Grad-CAM heatmaps and t-SNE visualizations used to explain what each model is actually keying on.',
+    ],
+    tech: ['Python', 'PyTorch', 'CNN', 'ViT'],
     language: 'Jupyter Notebook',
     url: 'https://github.com/codewithadvi/Distracted-Driver-Detection',
   },
   {
     name: 'Universal-Meta-Learning',
+    displayName: 'Towards Universal AutoML',
+    description:
+      'A hybrid meta-learning framework for interpretable, cross-domain hyperparameter optimization, accepted at CODS-COMAD \'25.',
+    highlights: [
+      'Targets a real bottleneck: HPO that\'s usually computationally expensive and dataset-specific.',
+      'Avoids the uninterpretable black-box embeddings that make most meta-learning approaches hard to generalize across data types.',
+    ],
+    tech: ['Python', 'Meta-Learning', 'AutoML'],
     language: 'Jupyter Notebook',
     url: 'https://github.com/codewithadvi/Universal-Meta-Learning',
   },
   {
     name: 'Covid-19-Detection-With-Chest-X-Rays',
-    language: '',
+    displayName: 'COVID-19 Chest X-Ray Classification',
+    description:
+      'A lightweight COVID-19 vs. normal chest X-ray classifier using classical computer vision instead of deep learning, for settings without GPU infrastructure.',
+    highlights: [
+      'HOG (Histogram of Oriented Gradients) feature extraction feeding SVM, Random Forest, and XGBoost classifiers.',
+      'Trades a little accuracy for something interpretable, fast, and deployable on modest hardware.',
+    ],
+    tech: ['Python', 'scikit-learn', 'HOG', 'XGBoost'],
+    language: 'Python',
     url: 'https://github.com/codewithadvi/Covid-19-Detection-With-Chest-X-Rays',
   },
 ];

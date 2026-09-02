@@ -258,11 +258,33 @@ export default function Work() {
                       </span>
                     </div>
                     <h3 className="mb-3 font-display text-2xl font-bold text-ink sm:text-3xl">
-                      {activeItem.type === 'featured' ? activeItem.project.name : activeItem.repo.name}
+                      {activeItem.type === 'featured' ? activeItem.project.name : activeItem.repo.displayName ?? activeItem.repo.name}
                     </h3>
                     <p className="text-sm leading-relaxed text-dim sm:text-base">
                       {activeItem.type === 'featured' ? activeItem.project.tagline : activeItem.repo.description}
                     </p>
+                    {activeItem.type === 'repo' && activeItem.repo.highlights.length > 0 && (
+                      <ul className="mt-4 space-y-1.5">
+                        {activeItem.repo.highlights.map((h) => (
+                          <li key={h} className="flex gap-2 text-xs leading-relaxed text-dim sm:text-sm">
+                            <span className="mt-1 text-cyan/70">&raquo;</span>
+                            <span>{h}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {activeItem.type === 'repo' && activeItem.repo.tech.length > 0 && (
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {activeItem.repo.tech.map((t) => (
+                          <span
+                            key={t}
+                            className="rounded-full border border-cyan/30 bg-cyan/10 px-3 py-1 font-mono text-[11px] text-cyan"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
                   <div className="flex shrink-0 items-center gap-3">
@@ -297,8 +319,8 @@ export default function Work() {
               {items.map((item, idx) => {
                 const isSelected = activeIndex === idx;
                 const isFeatured = item.type === 'featured';
-                const name = isFeatured ? item.project.name : item.repo.name;
-                const tagline = isFeatured ? item.project.tagline : item.repo.description ?? 'No description provided.';
+                const name = isFeatured ? item.project.name : item.repo.displayName ?? item.repo.name;
+                const tagline = isFeatured ? item.project.tagline : item.repo.description;
                 const eyebrow = isFeatured ? CATEGORIES[item.project.id] ?? 'Project' : item.repo.language || 'Repo';
                 const swatch = isFeatured ? SWATCHES[item.project.id] ?? SWATCHES.deepfake : 'linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02))';
 
@@ -366,8 +388,8 @@ export default function Work() {
               >
                 {items.map((item, idx) => {
                   const isFeatured = item.type === 'featured';
-                  const name = isFeatured ? item.project.name : item.repo.name;
-                  const tagline = isFeatured ? item.project.tagline : item.repo.description ?? 'No description provided.';
+                  const name = isFeatured ? item.project.name : item.repo.displayName ?? item.repo.name;
+                  const tagline = isFeatured ? item.project.tagline : item.repo.description;
                   const eyebrow = isFeatured ? CATEGORIES[item.project.id] ?? 'Project' : item.repo.language || 'Repo';
                   const swatch = isFeatured ? SWATCHES[item.project.id] ?? SWATCHES.deepfake : 'linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02))';
 
