@@ -6,19 +6,19 @@ import Footer from '../components/Footer';
 const INTERESTS = [
   {
     name: 'Mechanistic Interpretability',
-    blurb: 'Reverse-engineering what a trained network is actually computing, not just what it outputs.',
+    blurb: 'Opening the box up and reading what a neuron or a head is actually tracking, instead of trusting the output.',
   },
   {
     name: 'AI Alignment',
-    blurb: 'Making sure capable systems do what we actually want, and that we can tell when they don’t.',
+    blurb: 'Making sure a capable system does what I actually meant, not just what I typed.',
   },
   {
     name: 'Scalable Oversight',
-    blurb: 'Supervising models that may exceed human ability to directly check their work.',
+    blurb: 'Figuring out how to check work I might not be smart enough to check by hand anymore.',
   },
   {
     name: 'Induction Circuits',
-    blurb: 'The small, composable circuits inside transformers that let them do in-context pattern completion.',
+    blurb: 'The small circuits inside a transformer that let it go "I\'ve seen this pattern before" mid-sentence — one of the few things in deep learning I feel like I can actually point at.',
   },
 ];
 
@@ -51,15 +51,20 @@ export default function Research() {
             .
           </h1>
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-dim sm:text-base">
-            Currently an ML Intern at ISRO, building adversarial-robust, anomaly-detecting
-            transformer systems for satellite ground-segment traffic — pretraining BERT on a
-            custom HTTP corpus, running classification and clustering heads on a frozen encoder to
-            catch both known and zero-day attack patterns, and closing the loop with an
-            LLM-in-the-loop continual-learning pipeline for low-confidence requests. That work is
-            what's pulling me toward a bigger question: not just whether a model's output looks
-            right, but what it's actually doing internally to get there. This is an emerging
-            direction for me, not a finished specialty — I'm early, and I'm saying so honestly
-            rather than overclaiming expertise I don't have yet.
+            I want to know what a neural network is actually doing when it works — which
+            features a given neuron or head is tracking, which circuit just activated, what's
+            controlling that, and whether I can reach in and tinker with it on purpose instead of
+            by accident. Not "the loss went down," but an actual answer to "what just happened
+            in there."
+          </p>
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-dim sm:text-base">
+            Day job: ML Intern at ISRO, building adversarial-robust, anomaly-detecting transformer
+            systems for satellite ground-segment traffic — pretraining BERT on a custom HTTP
+            corpus, running classification and clustering heads on a frozen encoder to catch both
+            known and zero-day attack patterns, and closing the loop with an LLM-in-the-loop
+            continual-learning pipeline for low-confidence requests. That's the work that gave me
+            this itch in the first place. This is an emerging direction for me, not a finished
+            specialty — I'm early, and I'd rather say that honestly than dress it up.
           </p>
         </motion.div>
       </section>

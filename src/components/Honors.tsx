@@ -55,10 +55,10 @@ export default function Honors() {
           Research Interests
         </div>
         <p className="max-w-3xl text-sm leading-relaxed text-dim sm:text-base">
-          Currently an ML Intern at ISRO building adversarial-robust, anomaly-detecting transformer
-          systems for satellite ground-segment traffic. Increasingly oriented toward AI safety,
-          alignment, and mechanistic interpretability — understanding what models are actually doing
-          internally, not just whether their outputs look right.
+          I want to know what's actually happening inside the box — what feature a neuron is
+          tracking, which circuit just fired, what's controlling it, whether I can tinker with it
+          on purpose. Mechanistic interpretability, AI alignment, scalable oversight, in short:
+          turning neural networks from black boxes into glass ones.
         </p>
       </motion.div>
     </section>

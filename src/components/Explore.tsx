@@ -40,7 +40,7 @@ export default function Explore() {
         }
         if (id === 'research') {
           setPanel(null);
-          document.getElementById('research-interests')?.scrollIntoView({ behavior: 'smooth' });
+          document.getElementById('research')?.scrollIntoView({ behavior: 'smooth' });
           return;
         }
         if (id === 'writings') {

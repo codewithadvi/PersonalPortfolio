@@ -29,6 +29,7 @@ export type ExperienceEntry = {
   bullets: string[];
   tags: string[];
   icon: string;
+  link?: string;
 };
 
 export const experience: ExperienceEntry[] = [
@@ -62,6 +63,7 @@ export const experience: ExperienceEntry[] = [
     ],
     tags: ['ROS2', 'SLAM', 'Stereo Vision', 'Gazebo'],
     icon: 'submarine',
+    link: 'https://auvmitb.in',
   },
   {
     id: 'quinbay',

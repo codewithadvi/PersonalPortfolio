@@ -24,14 +24,16 @@ export default function ResearchTeaser() {
           .
         </h2>
         <p className="mt-5 max-w-3xl text-sm leading-relaxed text-dim sm:text-base">
-          Currently an ML Intern at ISRO building adversarial-robust, anomaly-detecting transformer
-          systems for satellite ground-segment traffic. Increasingly oriented toward{' '}
+          I want to know what a neural network is actually tracking when it fires — what
+          feature a neuron represents, which circuit just activated, what's controlling it,
+          and whether I can reach in and tinker with it on purpose. That's{' '}
           <span className="text-ink">mechanistic interpretability</span>,{' '}
           <span className="text-ink">AI alignment</span>,{' '}
           <span className="text-ink">scalable oversight</span>, and{' '}
-          <span className="text-ink">induction circuits</span> — understanding what models are
-          actually doing internally, not just whether their outputs look right. Alongside that,
-          6 publications across computer vision, edge/IoT systems, and reinforcement learning.
+          <span className="text-ink">induction circuits</span> to a reviewer — to me it's just
+          making sure I actually understand the thing I built, not just that it works.
+          Alongside that, 6 publications across computer vision, edge/IoT systems, and
+          reinforcement learning.
         </p>
         <Link
           to="/research"

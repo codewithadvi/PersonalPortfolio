@@ -35,14 +35,23 @@ function buildOutput(cmdRaw: string): string {
     case 'help':
       return HELP_TEXT;
     case 'about':
-      return `${profile.name} — ${profile.roles[0]}
-${profile.education}
-${profile.location}
+      return `${profile.name}
 
-${profile.roles.slice(1).join(' · ')}
+Pre-final year, B.Tech CSE (AI Specialization) @ Manipal Academy of
+Higher Education, Bengaluru.
 
-Currently an ML Intern at ISRO, increasingly oriented toward AI safety,
-alignment and mechanistic interpretability. Run "research" for more.`;
+Give me a vision and I'll chase it until it's real. I build across the
+stack — AI/ML/DL, computer vision, agentic systems, and the plain
+software engineering it takes to actually ship any of that — because
+a model is only as useful as the product wrapped around it.
+
+I learn fast and self-teach faster, and the thing I care about most is
+turning "I finally get it" into something someone else can get too —
+that's basically why half this site exists.
+
+Open to roles in AI / ML / DL / Computer Vision / Data Science /
+Agentic AI / SDE / Full-Stack. Run "research" for what I want to spend
+more of my time on, or "experience" / "projects" for the receipts.`;
     case 'experience':
       return experience
         .map(
@@ -57,11 +66,19 @@ alignment and mechanistic interpretability. Run "research" for more.`;
     case 'research':
       return `Research Interests
 
-Currently an ML Intern at ISRO building adversarial-robust, anomaly-detecting
-transformer systems for satellite ground-segment traffic. Increasingly
-oriented toward AI safety, alignment, and mechanistic interpretability —
-understanding what models are actually doing internally, not just whether
-their outputs look right.`;
+I want to know what's actually happening inside the box. Not "the loss
+went down" — I mean: what feature is this neuron tracking, which circuit
+just fired, what's controlling that, and can I reach in and tinker with
+it on purpose instead of by accident.
+
+That's mechanistic interpretability, AI alignment, and scalable oversight
+to a reviewer. To me it's just: neural networks should be glass boxes,
+not black ones, and I want to help build the glass.
+
+Day job: ML Intern at ISRO, building adversarial-robust, anomaly-detecting
+transformer systems for satellite ground-segment traffic — which is where
+this itch to actually understand what a model is doing started for real.
+Run "publications" for the paper trail. Full version: /research.`;
     case 'publications':
       return publications
         .map(
@@ -84,13 +101,25 @@ their outputs look right.`;
 linkedin  ${profile.links.linkedin}
 github    ${profile.links.github}
 medium    ${profile.links.medium}`;
+    case 'sudo hire-me':
+      return `[sudo] password for recruiter: ******
+
+Permission granted. Running hire-me...
+
+  ✓ fast learner, self-driven, does not need to be told twice
+  ✓ actually understands the transformers under the hood, not just the API
+  ✓ will explain the hard part back to you in a way that makes sense
+  ✓ has more ideas than time and ships them anyway
+  ✓ genuinely wants to make the black box a glass box
+
+process exited 0. now email me: ${profile.email}`;
     default:
       return `command not found: ${cmdRaw}\ntype "help" for the list of commands`;
   }
 }
 
 const WELCOME_BANNER = `Advithiya Duddu — interactive terminal
-type "help" for commands, or try one of these:
+type "help" for commands, or try "sudo hire-me" if you're in a hurry.
 `;
 
 export default function Terminal() {

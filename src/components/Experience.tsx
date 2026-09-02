@@ -63,7 +63,22 @@ export default function Experience() {
                 {e.period}
               </p>
               <h3 className="font-display text-xl font-semibold text-ink sm:text-2xl">
-                {e.title} <span className="text-dim">&middot; {e.org}</span>
+                {e.title}{' '}
+                <span className="text-dim">
+                  &middot;{' '}
+                  {e.link ? (
+                    <a
+                      href={e.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="cursor-hover text-dim underline decoration-dotted underline-offset-4 transition hover:text-cyan"
+                    >
+                      {e.org}
+                    </a>
+                  ) : (
+                    e.org
+                  )}
+                </span>
               </h3>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-dim sm:text-base">
                 {e.summary}
