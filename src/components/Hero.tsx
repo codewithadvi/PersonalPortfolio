@@ -54,10 +54,8 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.25 }}
             className="mt-4 max-w-xl text-center font-mono text-base text-dim sm:text-lg lg:text-left"
           >
-            Pre-final year CSE (AI) student who builds across the stack &mdash; AI/ML/DL,
-            computer vision, agentic systems, and the software engineering it takes to
-            actually ship them. I learn fast, self-teach faster, and like understanding
-            what's happening inside the box, not just whether the output looks right.
+            Pre-final year CSE (AI) student. I build across AI/ML/DL, computer vision,
+            agentic systems, and the full-stack engineering it takes to ship them.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 24 }}

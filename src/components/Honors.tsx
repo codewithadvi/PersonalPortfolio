@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { honors } from '../data/resume';
 import EvervaultCard from './EvervaultCard';
 
@@ -70,10 +71,12 @@ export default function Honors() {
           Research Interests
         </div>
         <p className="max-w-3xl text-sm leading-relaxed text-dim sm:text-base">
-          I want to know what's actually happening inside the box — what feature a neuron is
-          tracking, which circuit just fired, what's controlling it, whether I can tinker with it
-          on purpose. Mechanistic interpretability, AI alignment, scalable oversight, in short:
-          turning neural networks from black boxes into glass ones.
+          Mechanistic interpretability, AI alignment, scalable oversight. Turning neural
+          networks from black boxes into glass ones. More on{' '}
+          <Link to="/research" className="cursor-hover text-cyan hover:text-ink">
+            the research page
+          </Link>
+          .
         </p>
       </motion.div>
     </section>

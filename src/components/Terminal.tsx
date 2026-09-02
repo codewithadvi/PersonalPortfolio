@@ -40,18 +40,12 @@ function buildOutput(cmdRaw: string): string {
 Pre-final year, B.Tech CSE (AI Specialization) @ Manipal Academy of
 Higher Education, Bengaluru.
 
-Give me a vision and I'll chase it until it's real. I build across the
-stack — AI/ML/DL, computer vision, agentic systems, and the plain
-software engineering it takes to actually ship any of that — because
-a model is only as useful as the product wrapped around it.
-
-I learn fast and self-teach faster, and the thing I care about most is
-turning "I finally get it" into something someone else can get too —
-that's basically why half this site exists.
+I build across AI/ML/DL, computer vision, agentic systems, and the
+full-stack engineering needed to ship any of that.
 
 Open to roles in AI / ML / DL / Computer Vision / Data Science /
-Agentic AI / SDE / Full-Stack. Run "research" for what I want to spend
-more of my time on, or "experience" / "projects" for the receipts.`;
+Agentic AI / SDE / Full-Stack. Run "experience" or "projects" for the
+actual work, or "research" for what I want to specialize in next.`;
     case 'experience':
       return experience
         .map(
@@ -66,19 +60,13 @@ more of my time on, or "experience" / "projects" for the receipts.`;
     case 'research':
       return `Research Interests
 
-I want to know what's actually happening inside the box. Not "the loss
-went down" — I mean: what feature is this neuron tracking, which circuit
-just fired, what's controlling that, and can I reach in and tinker with
-it on purpose instead of by accident.
+Mechanistic interpretability, AI alignment, scalable oversight. In
+practice: what feature a neuron tracks, which circuit fires, what
+controls it.
 
-That's mechanistic interpretability, AI alignment, and scalable oversight
-to a reviewer. To me it's just: neural networks should be glass boxes,
-not black ones, and I want to help build the glass.
-
-Day job: ML Intern at ISRO, building adversarial-robust, anomaly-detecting
-transformer systems for satellite ground-segment traffic — which is where
-this itch to actually understand what a model is doing started for real.
-Run "publications" for the paper trail. Full version: /research.`;
+ML Intern at ISRO right now, building transformer-based anomaly
+detection for satellite ground-segment traffic. Run "publications" for
+the papers, or see /research for the full page.`;
     case 'publications':
       return publications
         .map(
@@ -118,7 +106,7 @@ process exited 0. now email me: ${profile.email}`;
   }
 }
 
-const WELCOME_BANNER = `Advithiya Duddu — interactive terminal
+const WELCOME_BANNER = `Advithiya Duddu, interactive terminal
 type "help" for commands, or try "sudo hire-me" if you're in a hurry.
 `;
 
@@ -227,7 +215,7 @@ export default function Terminal() {
         </span>
       </motion.h2>
       <p className="mx-auto mb-10 max-w-2xl text-sm text-dim">
-        A real command line, not a scripted demo. Type a command below — try{' '}
+        A real command line, not a scripted demo. Type a command below, try{' '}
         <code className="text-cyan">help</code>.
       </p>
 

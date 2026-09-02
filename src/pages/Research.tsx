@@ -18,7 +18,7 @@ const INTERESTS = [
   },
   {
     name: 'Induction Circuits',
-    blurb: 'The small circuits inside a transformer that let it go "I\'ve seen this pattern before" mid-sentence — one of the few things in deep learning I feel like I can actually point at.',
+    blurb: 'The small circuits inside a transformer that let it recognize a repeated pattern mid-sequence and complete it.',
   },
 ];
 
@@ -51,20 +51,16 @@ export default function Research() {
             .
           </h1>
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-dim sm:text-base">
-            I want to know what a neural network is actually doing when it works — which
-            features a given neuron or head is tracking, which circuit just activated, what's
-            controlling that, and whether I can reach in and tinker with it on purpose instead of
-            by accident. Not "the loss went down," but an actual answer to "what just happened
-            in there."
+            Which feature a neuron tracks. Which circuit activates. What controls it, and
+            whether I can change that on purpose. That's the question, not just whether the
+            output looks right.
           </p>
           <p className="mt-4 max-w-3xl text-sm leading-relaxed text-dim sm:text-base">
-            Day job: ML Intern at ISRO, building adversarial-robust, anomaly-detecting transformer
-            systems for satellite ground-segment traffic — pretraining BERT on a custom HTTP
-            corpus, running classification and clustering heads on a frozen encoder to catch both
-            known and zero-day attack patterns, and closing the loop with an LLM-in-the-loop
-            continual-learning pipeline for low-confidence requests. That's the work that gave me
-            this itch in the first place. This is an emerging direction for me, not a finished
-            specialty — I'm early, and I'd rather say that honestly than dress it up.
+            Day job: ML Intern at ISRO, building transformer-based anomaly detection for
+            satellite ground-segment traffic (custom HTTP corpus, frozen-encoder classification
+            and clustering, an LLM-in-the-loop review pipeline for low-confidence requests).
+            That's the work that got me asking these questions in the first place. This is a new
+            direction for me, not an established specialty, and I'd rather say that plainly.
           </p>
         </motion.div>
       </section>
