@@ -22,7 +22,7 @@ const RING_SPACING = 3.2;
 const STAR_COUNT = 700;
 const DURATION_MS = 2200;
 
-function TunnelRings() {
+function TunnelRings({ reducedMotion }: { reducedMotion: boolean }) {
   const groupRef = useRef<THREE.Group>(null);
   const ringsRef = useRef<THREE.Mesh[]>([]);
   const colors = ['#ffb020', '#ff6b35', '#ffd580'];
@@ -31,8 +31,9 @@ function TunnelRings() {
 
   useFrame((_state, delta) => {
     if (groupRef.current) {
-      groupRef.current.rotation.z += delta * 0.35;
+      groupRef.current.rotation.z += delta * (reducedMotion ? 0.05 : 0.35);
     }
+    if (reducedMotion) return;
     for (const ring of ringsRef.current) {
       ring.position.z += delta * 9;
       if (ring.position.z > 6) {
@@ -66,7 +67,7 @@ function TunnelRings() {
   );
 }
 
-function WarpStars() {
+function WarpStars({ reducedMotion }: { reducedMotion: boolean }) {
   const pointsRef = useRef<THREE.Points>(null);
   const velocities = useRef<Float32Array>(new Float32Array(STAR_COUNT));
 
@@ -84,6 +85,7 @@ function WarpStars() {
   }, []);
 
   useFrame((_state, delta) => {
+    if (reducedMotion) return;
     const geom = pointsRef.current?.geometry;
     if (!geom) return;
     const posAttr = geom.getAttribute('position') as THREE.BufferAttribute;
@@ -121,22 +123,23 @@ function WarpStars() {
   );
 }
 
-function WormholeCamera() {
+function WormholeCamera({ reducedMotion }: { reducedMotion: boolean }) {
   useFrame((state, delta) => {
+    if (reducedMotion) return;
     state.camera.position.z += delta * 0.4;
     state.camera.rotation.z += delta * 0.05;
   });
   return null;
 }
 
-function WormholeScene() {
+function WormholeScene({ reducedMotion }: { reducedMotion: boolean }) {
   return (
     <>
       <color attach="background" args={['#050208']} />
       <fog attach="fog" args={['#050208', 4, 26]} />
-      <WormholeCamera />
-      <TunnelRings />
-      <WarpStars />
+      <WormholeCamera reducedMotion={reducedMotion} />
+      <TunnelRings reducedMotion={reducedMotion} />
+      <WarpStars reducedMotion={reducedMotion} />
     </>
   );
 }
@@ -150,11 +153,11 @@ export default function WormholeIntro({ onDone }: { onDone: () => void }) {
 
   useEffect(() => {
     if (reducedMotion) {
-      const t = setTimeout(() => setLeaving(true), 250);
+      const t = setTimeout(() => setLeaving(true), 900);
       const t2 = setTimeout(() => {
         setMounted(false);
         onDone();
-      }, 550);
+      }, 1250);
       return () => {
         clearTimeout(t);
         clearTimeout(t2);
@@ -183,17 +186,13 @@ export default function WormholeIntro({ onDone }: { onDone: () => void }) {
           exit={{ opacity: 0 }}
           transition={{ duration: reducedMotion ? 0.3 : 0.6, ease: [0.76, 0, 0.24, 1] }}
         >
-          {reducedMotion ? (
-            <div className="wormhole-intro__fallback" />
-          ) : (
-            <Canvas
-              camera={{ position: [0, 0, 5], fov: 75, near: 0.1, far: 60 }}
-              gl={{ antialias: true }}
-              dpr={[1, 1.75]}
-            >
-              <WormholeScene />
-            </Canvas>
-          )}
+          <Canvas
+            camera={{ position: [0, 0, 5], fov: 75, near: 0.1, far: 60 }}
+            gl={{ antialias: true }}
+            dpr={[1, 1.75]}
+          >
+            <WormholeScene reducedMotion={reducedMotion} />
+          </Canvas>
           <div className="wormhole-intro__label">
             <span>ADVITHIYA DUDDU</span>
           </div>

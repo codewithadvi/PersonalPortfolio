@@ -2,8 +2,10 @@ import RippleDistortion from './RippleDistortion';
 import { useIsTouch } from '../hooks/useIsTouch';
 
 /**
- * Persistent, sitewide cursor-reactive WebGL RippleDistortion background.
+ * Persistent, sitewide cursor/touch-reactive WebGL RippleDistortion background.
  * Uses golden amber/ochre glow colors without an overwhelming background image.
+ * Runs on touch devices too (finger drags ripple it via pointermove), just at
+ * a lighter quality tier for performance headroom.
  */
 export default function SiteBackground() {
   const isTouch = useIsTouch();
@@ -11,7 +13,7 @@ export default function SiteBackground() {
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (isTouch || reducedMotion) {
+  if (reducedMotion) {
     return (
       <div
         className="pointer-events-none fixed inset-0 z-0 opacity-40"
@@ -35,7 +37,7 @@ export default function SiteBackground() {
       />
 
       <RippleDistortion
-        brushSize={160}
+        brushSize={isTouch ? 190 : 160}
         strength={0.22}
         swirl={1.1}
         rings={4}
@@ -50,7 +52,7 @@ export default function SiteBackground() {
         highlightColor="#ffd580"
         trigger="hover"
         clickStrength={2.2}
-        quality="high"
+        quality={isTouch ? 'medium' : 'high'}
         enabled={true}
         className="w-full h-full relative z-10"
       />
