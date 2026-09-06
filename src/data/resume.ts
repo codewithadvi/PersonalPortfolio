@@ -105,6 +105,7 @@ export type Project = {
   outcome: string;
   tech: string[];
   withering?: boolean;
+  github?: string;
 };
 
 export const projects: Project[] = [
@@ -147,6 +148,7 @@ export const projects: Project[] = [
     ],
     outcome: 'Runs a full fairness audit with zero code from the user, choosing from 13 algorithms per-dataset instead of a fixed default, with data isolation guaranteed by the sandbox boundary.',
     tech: ['Python', 'LangGraph', 'Gemini', 'MCP', 'FastAPI', 'Docker', 'Next.js'],
+    github: 'https://github.com/codewithadvi/Aletheia-AI',
   },
   {
     id: 'aether',
@@ -167,6 +169,7 @@ export const projects: Project[] = [
     ],
     outcome: 'Fully local semantic layer (no external AI API dependency), with citation graphs and benchmark extraction that would otherwise be manual literature-review work.',
     tech: ['React', 'Node.js', 'PostgreSQL', 'pgvector', 'Redis', 'Docker', 'Semantic Scholar API'],
+    github: 'https://github.com/codewithadvi/Aether',
   },
 ];
 

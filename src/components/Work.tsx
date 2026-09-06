@@ -16,6 +16,23 @@ const SWATCHES: Record<string, string> = {
   aether: 'linear-gradient(135deg, #ff6b35, #ffd580)',
 };
 
+// Cycling palette for the 14 non-featured repos, so each gets a distinct
+// colored swatch instead of one flat gray gradient for all of them.
+const REPO_SWATCHES = [
+  'linear-gradient(135deg, #ffb020, #e8590c)',
+  'linear-gradient(135deg, #ff6b35, #ffd580)',
+  'linear-gradient(135deg, #e8590c, #ffd580)',
+  'linear-gradient(135deg, #ffd580, #ffb020)',
+  'linear-gradient(135deg, #e8590c, #ffb020)',
+  'linear-gradient(135deg, #ff6b35, #e8590c)',
+];
+
+function repoSwatch(name: string): string {
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
+  return REPO_SWATCHES[hash % REPO_SWATCHES.length];
+}
+
 type CardKind =
   | { type: 'featured'; project: Project }
   | { type: 'repo'; repo: (typeof githubRepos)[number] };
@@ -89,7 +106,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.15em] text-dim/70">Outcome</div>
             <p className="text-sm leading-relaxed text-dim">{project.outcome}</p>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="mb-6 flex flex-wrap gap-2">
             {project.tech.map((t) => (
               <span
                 key={t}
@@ -99,6 +116,17 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
               </span>
             ))}
           </div>
+
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noreferrer"
+              className="cursor-hover inline-flex items-center gap-2 rounded-full border border-cyan/50 bg-cyan/10 px-6 py-3 font-mono text-xs font-semibold text-cyan transition hover:bg-cyan/20"
+            >
+              View Code on GitHub ↗
+            </a>
+          )}
         </div>
       </motion.div>
     </motion.div>
@@ -139,7 +167,7 @@ function RepoModal({ repo, onClose }: { repo: (typeof githubRepos)[number]; onCl
       >
         <div
           className="relative h-40 w-full sm:h-52"
-          style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02))' }}
+          style={{ background: repoSwatch(repo.name) }}
         >
           <button
             type="button"
@@ -427,7 +455,7 @@ export default function Work() {
                 const name = isFeatured ? item.project.name : item.repo.displayName ?? item.repo.name;
                 const tagline = isFeatured ? item.project.tagline : item.repo.description;
                 const eyebrow = isFeatured ? CATEGORIES[item.project.id] ?? 'Project' : item.repo.language || 'Repo';
-                const swatch = isFeatured ? SWATCHES[item.project.id] ?? SWATCHES.deepfake : 'linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02))';
+                const swatch = isFeatured ? SWATCHES[item.project.id] ?? SWATCHES.deepfake : repoSwatch(item.repo.name);
 
                 return (
                   <motion.div
@@ -496,7 +524,7 @@ export default function Work() {
                   const name = isFeatured ? item.project.name : item.repo.displayName ?? item.repo.name;
                   const tagline = isFeatured ? item.project.tagline : item.repo.description;
                   const eyebrow = isFeatured ? CATEGORIES[item.project.id] ?? 'Project' : item.repo.language || 'Repo';
-                  const swatch = isFeatured ? SWATCHES[item.project.id] ?? SWATCHES.deepfake : 'linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02))';
+                  const swatch = isFeatured ? SWATCHES[item.project.id] ?? SWATCHES.deepfake : repoSwatch(item.repo.name);
 
                   return (
                     <Card
