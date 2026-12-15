@@ -7,6 +7,7 @@ import SiteBackground from './components/SiteBackground';
 import SocialRail from './components/SocialRail';
 import WormholeIntro from './components/WormholeIntro';
 import { useIsTouch } from './hooks/useIsTouch';
+import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
 import Research from './pages/Research';
 
@@ -16,6 +17,7 @@ export default function App() {
 
   return (
     <>
+      <ScrollToTop />
       {isLoading && <WormholeIntro onDone={() => setIsLoading(false)} />}
       {!isTouch && <CustomCursor />}
       <SiteBackground />

@@ -28,7 +28,9 @@ export default function Nav() {
           Research
         </Link>
         <a
-          href="mailto:advithiya.duddu@gmail.com"
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=advithiya.duddu@gmail.com"
+          target="_blank"
+          rel="noreferrer"
           className="cursor-magnet nav-cta"
         >
           say hi ↗

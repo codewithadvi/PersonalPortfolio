@@ -234,6 +234,10 @@ function InterpretabilityGraph3D() {
 }
 
 export default function Research() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
   return (
     <div className="relative w-full min-h-screen">
       {/* Clear Top Breadcrumb Navigation */}
@@ -362,14 +366,14 @@ export default function Research() {
                   </p>
                 </div>
 
-                {pub.doi && (
+                {(pub.link || pub.doi) && (
                   <a
-                    href={`https://doi.org/${pub.doi}`}
+                    href={pub.link || `https://doi.org/${pub.doi}`}
                     target="_blank"
                     rel="noreferrer"
                     className="cursor-hover mt-5 inline-flex w-fit items-center gap-2 rounded-full border border-cyan/40 bg-cyan/10 px-4 py-2 font-mono text-xs font-semibold text-cyan transition hover:bg-cyan hover:text-bg"
                   >
-                    View DOI ↗
+                    {pub.link ? 'View Publication' : 'View DOI'} ↗
                   </a>
                 )}
               </motion.div>

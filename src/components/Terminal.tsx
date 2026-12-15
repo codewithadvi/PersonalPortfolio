@@ -22,6 +22,7 @@ const HELP_TEXT = `Available commands:
   honors        hackathon wins
   blog          Medium posts
   skills        tech stack
+  resume        open full-screen resume
   contact       email / links
   clear         clear the screen
 
@@ -72,7 +73,7 @@ the papers, or see /research for the full page.`;
         .map(
           (p, i) =>
             `${i + 1}. ${p.title}\n   ${p.venue} — ${p.status}${
-              p.doi ? `\n   doi: https://doi.org/${p.doi}` : ''
+              p.doi ? `\n   doi: https://doi.org/${p.doi}` : p.link ? `\n   link: ${p.link}` : ''
             }`,
         )
         .join('\n\n');
@@ -110,7 +111,7 @@ const WELCOME_BANNER = `Advithiya Duddu, interactive terminal
 type "help" for commands, or try "sudo hire-me" if you're in a hurry.
 `;
 
-export default function Terminal() {
+export default function Terminal({ onOpenResume }: { onOpenResume?: () => void }) {
   const [lines, setLines] = useState<Line[]>([]);
   const [booted, setBooted] = useState(false);
   const [input, setInput] = useState('');
@@ -168,6 +169,13 @@ export default function Terminal() {
     setLines((prev) => [...prev, { type: 'input', text: raw }]);
     if (cmd.toLowerCase() === 'clear') {
       setLines([]);
+      return;
+    }
+    if (cmd.toLowerCase() === 'resume') {
+      setLines((prev) => [...prev, { type: 'output', text: 'Opening resume...' }]);
+      setHistory((prev) => [...prev, raw]);
+      setHistoryIdx(null);
+      onOpenResume?.();
       return;
     }
     const out = buildOutput(cmd);

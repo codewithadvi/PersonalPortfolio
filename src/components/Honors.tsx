@@ -31,7 +31,7 @@ export default function Honors() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.5, delay: i * 0.08 }}
-            className="rounded-2xl border border-white/10 bg-white/[0.02] transition-all duration-300 hover:-translate-y-1 hover:border-cyan/40 hover:shadow-[0_0_30px_rgba(0,240,255,0.12)]"
+            className="relative rounded-2xl border border-white/10 bg-white/[0.02] transition-all duration-300 hover:-translate-y-1 hover:border-cyan/40 hover:shadow-[0_0_30px_rgba(0,240,255,0.12)]"
           >
             <EvervaultCard className="rounded-2xl p-6" radius={160}>
               <div className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-pink/80">
@@ -49,9 +49,9 @@ export default function Honors() {
                   href={h.link}
                   target="_blank"
                   rel="noreferrer"
-                  className="cursor-hover mt-3 inline-flex items-center gap-1 font-mono text-xs text-cyan transition hover:text-ink"
+                  className="cursor-hover mt-3 inline-flex items-center gap-1 font-mono text-xs text-cyan transition hover:text-ink after:absolute after:inset-0"
                 >
-                  Official portal ↗
+                  {h.link.includes('/in/') ? 'View LinkedIn profile' : h.link.includes('linkedin.com') ? 'View LinkedIn post' : 'Official portal'} ↗
                 </a>
               )}
             </EvervaultCard>

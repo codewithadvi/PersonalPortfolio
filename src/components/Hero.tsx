@@ -9,7 +9,7 @@ import { useIsTouch } from '../hooks/useIsTouch';
  * section. The real Three.js canvas-to-ASCII renderer (AsciiText) is the
  * primary landing content, alongside the client's real photo.
  */
-export default function Hero() {
+export default function Hero({ onOpenResume }: { onOpenResume?: () => void }) {
   const isTouch = useIsTouch();
 
   return (
@@ -69,13 +69,40 @@ Full of visions I can't leave alone. I build them, watch them break, and build t
             >
               View experience
             </a>
+            {onOpenResume && (
+              <button
+                type="button"
+                onClick={onOpenResume}
+                className="cursor-hover rounded-full border border-amber/50 bg-amber/10 px-6 py-3 font-mono text-sm text-amber transition hover:border-amber hover:bg-amber hover:text-bg"
+              >
+                Open resume
+              </button>
+            )}
             <a
               href={profile.links.email}
+              target="_blank"
+              rel="noreferrer"
               className="cursor-hover rounded-full bg-ink px-6 py-3 font-mono text-sm text-bg transition hover:bg-cyan"
             >
-              Get in touch
+              Get in touch ↗
             </a>
           </motion.div>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+            className="mt-4 font-mono text-xs text-dim"
+          >
+            or email directly:{' '}
+            <a
+              href={profile.links.email}
+              target="_blank"
+              rel="noreferrer"
+              className="text-cyan underline decoration-dotted underline-offset-4 transition hover:text-ink"
+            >
+              {profile.email}
+            </a>
+          </motion.p>
         </div>
 
         {/* Real photo, framed, next to the ASCII art */}

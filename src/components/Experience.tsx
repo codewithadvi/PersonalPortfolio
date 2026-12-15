@@ -14,7 +14,7 @@ import { experience } from '../data/resume';
  * the right. Recolored from the reference's purple/blue to the site's
  * gold/orange tokens.
  */
-export default function Experience() {
+export default function Experience({ onOpenResume }: { onOpenResume?: () => void }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [contentHeight, setContentHeight] = useState(0);
 
@@ -42,9 +42,20 @@ export default function Experience() {
 
   return (
     <section id="experience" className="relative bg-bg/40 px-6 py-24 sm:px-12 lg:px-24">
-      <h2 className="split-reveal mb-16 font-display text-3xl font-semibold text-ink sm:text-4xl">
-        Experience
-      </h2>
+      <div className="mb-16 flex flex-wrap items-center justify-between gap-4">
+        <h2 className="split-reveal font-display text-3xl font-semibold text-ink sm:text-4xl">
+          Experience
+        </h2>
+        {onOpenResume && (
+          <button
+            type="button"
+            onClick={onOpenResume}
+            className="cursor-hover rounded-full border border-cyan/40 bg-cyan/10 px-5 py-2 font-mono text-xs uppercase tracking-[0.15em] text-cyan transition hover:bg-cyan hover:text-bg"
+          >
+            Open resume ↗
+          </button>
+        )}
+      </div>
 
       <div ref={containerRef} className="relative mx-auto max-w-4xl">
         {experience.map((e) => (

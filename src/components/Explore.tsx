@@ -30,27 +30,27 @@ export default function Explore() {
       onSectionOpen: (id: string) => {
         if (id === 'home') {
           setPanel(null);
-          document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth' });
+          document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           return;
         }
         if (id === 'projects') {
           setPanel(null);
-          document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
+          document.getElementById('work')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           return;
         }
         if (id === 'research') {
           setPanel(null);
-          document.getElementById('research')?.scrollIntoView({ behavior: 'smooth' });
+          document.getElementById('research')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           return;
         }
         if (id === 'writings') {
           setPanel(null);
-          document.getElementById('blog-posts')?.scrollIntoView({ behavior: 'smooth' });
+          document.getElementById('blog-posts')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           return;
         }
         if (id === 'about') {
           setPanel(null);
-          document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' });
+          document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           return;
         }
         setPanel(id);
